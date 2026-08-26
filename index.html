@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>Samiul Alam · Customer Care</title>
-    <!-- Font Awesome 6 (icons/logos) -->
+    <title>Samiul Alam · Personal Assistant</title>
+    <!-- Font Awesome 6 (free) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <!-- Google Font: Inter + Orbitron for accent -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet" />
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <!-- Marked.js for markdown rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js">
+    </script>
     <style>
-        /* ───────────────────────────────────────────────
+        /* ─────────────────────────────────────────────────────────────────
                RESET & BASE
-            ─────────────────────────────────────────────── */
+            ───────────────────────────────────────────────────────────────── */
         *,
         *::before,
         *::after {
@@ -25,7 +28,6 @@
             --primary-light: #a29bfe;
             --primary-dark: #4a3cb5;
             --secondary: #00CEC9;
-            --accent: #FD79A8;
             --gold: #FDCB6E;
             --bg: #0b0a14;
             --bg-gradient-start: #0f0c1f;
@@ -92,9 +94,9 @@
             }
         }
 
-        /* ───────────────────────────────────────────────
+        /* ─────────────────────────────────────────────────────────────────
                MAIN CONTAINER — GLASSMORPH
-            ─────────────────────────────────────────────── */
+            ───────────────────────────────────────────────────────────────── */
         .chat-container {
             width: 100%;
             max-width: 520px;
@@ -118,9 +120,9 @@
             box-shadow: var(--shadow), 0 0 60px rgba(108, 92, 231, 0.20);
         }
 
-        /* ───────────────────────────────────────────────
-               HEADER — with name "Samiul Alam"
-            ─────────────────────────────────────────────── */
+        /* ─────────────────────────────────────────────────────────────────
+               HEADER
+            ───────────────────────────────────────────────────────────────── */
         .chat-header {
             background: linear-gradient(135deg, rgba(108, 92, 231, 0.25), rgba(74, 60, 181, 0.35));
             padding: 18px 22px 16px;
@@ -269,9 +271,9 @@
             transform: scale(0.92);
         }
 
-        /* ───────────────────────────────────────────────
+        /* ─────────────────────────────────────────────────────────────────
                MESSAGES AREA
-            ─────────────────────────────────────────────── */
+            ───────────────────────────────────────────────────────────────── */
         .messages-area {
             flex: 1;
             padding: 18px 18px 6px;
@@ -294,9 +296,9 @@
             border-radius: 10px;
         }
 
-        /* ───────────────────────────────────────────────
-               MESSAGE BUBBLES — with icons
-            ─────────────────────────────────────────────── */
+        /* ─────────────────────────────────────────────────────────────────
+               MESSAGE BUBBLES
+            ───────────────────────────────────────────────────────────────── */
         .message {
             max-width: 90%;
             padding: 12px 18px 10px;
@@ -343,6 +345,34 @@
             display: block;
         }
 
+        .message.bot .markdown-content p {
+            margin: 0 0 6px 0;
+        }
+        .message.bot .markdown-content p:last-child {
+            margin-bottom: 0;
+        }
+        .message.bot .markdown-content ul,
+        .message.bot .markdown-content ol {
+            margin: 4px 0 6px 18px;
+        }
+        .message.bot .markdown-content code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .message.bot .markdown-content pre {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 6px 0;
+        }
+        .message.bot .markdown-content a {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
         .message.user {
             align-self: flex-end;
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
@@ -366,9 +396,9 @@
             display: block;
         }
 
-        /* ───────────────────────────────────────────────
+        /* ─────────────────────────────────────────────────────────────────
                TYPING INDICATOR
-            ─────────────────────────────────────────────── */
+            ───────────────────────────────────────────────────────────────── */
         .typing-indicator {
             align-self: flex-start;
             background: rgba(255, 255, 255, 0.05);
@@ -410,9 +440,9 @@
             }
         }
 
-        /* ───────────────────────────────────────────────
-               COMMAND SUGGESTIONS / QUICK CHIPS
-            ─────────────────────────────────────────────── */
+        /* ─────────────────────────────────────────────────────────────────
+               QUICK REPLIES
+            ───────────────────────────────────────────────────────────────── */
         .quick-replies {
             display: flex;
             flex-wrap: wrap;
@@ -463,9 +493,9 @@
             transform: scale(0.94);
         }
 
-        /* ───────────────────────────────────────────────
+        /* ─────────────────────────────────────────────────────────────────
                INPUT AREA
-            ─────────────────────────────────────────────── */
+            ───────────────────────────────────────────────────────────────── */
         .input-area {
             display: flex;
             align-items: center;
@@ -567,9 +597,9 @@
             box-shadow: none !important;
         }
 
-        /* ───────────────────────────────────────────────
+        /* ─────────────────────────────────────────────────────────────────
                FOOTER
-            ─────────────────────────────────────────────── */
+            ───────────────────────────────────────────────────────────────── */
         .chat-footer {
             text-align: center;
             padding: 6px 18px 14px;
@@ -603,9 +633,9 @@
             opacity: 0.6;
         }
 
-        /* ───────────────────────────────────────────────
+        /* ─────────────────────────────────────────────────────────────────
                SCROLL TO BOTTOM
-            ─────────────────────────────────────────────── */
+            ───────────────────────────────────────────────────────────────── */
         .scroll-bottom {
             position: absolute;
             bottom: 110px;
@@ -650,39 +680,147 @@
             }
         }
 
-        /* ───────────────────────────────────────────────
-               COMMAND PANEL (hidden by default, shown via button)
-            ─────────────────────────────────────────────── */
-        .command-panel-toggle {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.04);
+        /* ─────────────────────────────────────────────────────────────────
+               SETTINGS MODAL
+            ───────────────────────────────────────────────────────────────── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: var(--bg);
+            border-radius: var(--radius);
+            max-width: 440px;
+            width: 100%;
+            padding: 32px 28px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            color: var(--text);
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlide 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-content h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #fff, var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-content label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 18px 0 6px;
             color: var(--text-muted);
-            padding: 6px 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .modal-content input[type="password"],
+        .modal-content textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            font-family: "Inter", sans-serif;
+            font-size: 14px;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .modal-content input[type="password"]:focus,
+        .modal-content textarea:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+        }
+
+        .modal-content textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal-content .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            justify-content: flex-end;
+        }
+
+        .modal-content .modal-actions button {
+            padding: 10px 24px;
             border-radius: 30px;
-            font-size: 11px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
             cursor: pointer;
             transition: var(--transition);
             font-family: "Inter", sans-serif;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            backdrop-filter: blur(4px);
-            margin-right: 4px;
         }
 
-        .command-panel-toggle:hover {
-            background: rgba(108, 92, 231, 0.15);
+        .modal-content .modal-actions .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: #fff;
-            border-color: var(--primary-light);
+            box-shadow: 0 4px 16px rgba(108, 92, 231, 0.3);
+        }
+        .modal-content .modal-actions .btn-primary:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 24px rgba(108, 92, 231, 0.4);
+        }
+        .modal-content .modal-actions .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .modal-content .modal-actions .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
         }
 
-        .command-panel-toggle i {
-            font-size: 12px;
-        }
-
-        /* ───────────────────────────────────────────────
+        /* ─────────────────────────────────────────────────────────────────
                RESPONSIVE
-            ─────────────────────────────────────────────── */
+            ───────────────────────────────────────────────────────────────── */
         @media (max-width: 600px) {
             body {
                 padding: 0;
@@ -736,9 +874,8 @@
                 height: 44px;
                 font-size: 20px;
             }
-            .command-panel-toggle {
-                font-size: 10px;
-                padding: 4px 10px;
+            .modal-content {
+                padding: 24px 18px;
             }
         }
 
@@ -773,9 +910,9 @@
             }
         }
 
-        /* ───────────────────────────────────────────────
+        /* ─────────────────────────────────────────────────────────────────
                UTILITIES
-            ─────────────────────────────────────────────── */
+            ───────────────────────────────────────────────────────────────── */
         .hidden {
             display: none !important;
         }
@@ -783,30 +920,13 @@
         .glow-text {
             text-shadow: 0 0 30px rgba(108, 92, 231, 0.2);
         }
-
-        /* smooth entry for messages */
-        .message-stagger {
-            animation: messageSlide 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        /* message icon wrapper */
-        .msg-icon {
-            display: inline-block;
-            margin-right: 6px;
-        }
-
-        /* highlight for commands */
-        .cmd-highlight {
-            color: var(--gold);
-            font-weight: 600;
-        }
     </style>
 </head>
 <body>
 
+    <!-- ─── CHAT CONTAINER ─── -->
     <div class="chat-container" id="app">
-
-        <!-- ─── HEADER ─── -->
+        <!-- Header -->
         <header class="chat-header">
             <div class="avatar">
                 <i class="fas fa-robot"></i>
@@ -815,54 +935,50 @@
             <div class="header-info">
                 <div class="name-title">
                     <h2>Samiul Alam</h2>
-                    <span class="badge"><i class="fas fa-star" style="margin-right:4px;"></i>Pro</span>
+                    <span class="badge"><i class="fas fa-star" style="margin-right:4px;"></i>AI</span>
                 </div>
                 <p>
                     <span class="status-dot"></span>
-                    Online · <i class="far fa-clock" style="margin:0 4px;"></i> 24/7
+                    <span id="statusText">Online</span> ·
+                    <i class="far fa-clock" style="margin:0 4px;"></i> 24/7
                 </p>
             </div>
             <div class="header-actions">
-                <button id="cmdToggleBtn" title="Commands" aria-label="Commands">
-                    <i class="fas fa-terminal"></i>
+                <button id="clearChatBtn" title="Clear chat" aria-label="Clear chat">
+                    <i class="fas fa-broom"></i>
                 </button>
-                <button id="refreshBtn" title="New conversation" aria-label="New conversation">
-                    <i class="fas fa-rotate-right"></i>
+                <button id="settingsBtn" title="Settings" aria-label="Settings">
+                    <i class="fas fa-gear"></i>
                 </button>
             </div>
         </header>
 
-        <!-- ─── MESSAGES ─── -->
-        <div class="messages-area" id="messagesArea">
-            <!-- dynamic -->
-        </div>
+        <!-- Messages -->
+        <div class="messages-area" id="messagesArea"></div>
 
-        <!-- ─── TYPING ─── -->
+        <!-- Typing indicator -->
         <div class="typing-indicator" id="typingIndicator">
             <span></span><span></span><span></span>
         </div>
 
-        <!-- ─── QUICK REPLIES (chips) ─── -->
+        <!-- Quick replies -->
         <div class="quick-replies" id="quickReplies">
-            <button class="qr-btn" data-msg="help with order"><i class="fas fa-box"></i> Order</button>
-            <button class="qr-btn" data-msg="payment issue"><i class="fas fa-credit-card"></i> Payment</button>
-            <button class="qr-btn" data-msg="return product"><i class="fas fa-undo-alt"></i> Return</button>
-            <button class="qr-btn" data-msg="tech support"><i class="fas fa-laptop-code"></i> Tech</button>
-            <button class="qr-btn" data-msg="shipping status"><i class="fas fa-truck"></i> Shipping</button>
-            <button class="qr-btn" data-msg="discount coupon"><i class="fas fa-tags"></i> Coupon</button>
+            <button class="qr-btn" data-msg="Help me with my order"><i class="fas fa-box"></i> Order</button>
+            <button class="qr-btn" data-msg="I have a payment issue"><i class="fas fa-credit-card"></i> Payment</button>
+            <button class="qr-btn" data-msg="I want to return a product"><i class="fas fa-undo-alt"></i> Return</button>
+            <button class="qr-btn" data-msg="I need technical support"><i class="fas fa-laptop-code"></i> Tech</button>
+            <button class="qr-btn" data-msg="Where is my shipment?"><i class="fas fa-truck"></i> Shipping</button>
+            <button class="qr-btn" data-msg="Tell me about discounts"><i class="fas fa-tags"></i> Coupon</button>
         </div>
 
-        <!-- ─── INPUT ─── -->
+        <!-- Input -->
         <div class="input-area">
-            <button class="command-panel-toggle" id="cmdToggleBtn2" title="Commands">
-                <i class="fas fa-code"></i> <span style="display:none;">Commands</span>
-            </button>
             <div class="input-wrapper">
                 <span class="input-icon"><i class="fas fa-pen-fancy"></i></span>
                 <input
                 type="text"
                 id="chatInput"
-                placeholder="Type a message or /command ..."
+                placeholder="Type a message..."
                 autocomplete="off"
                 />
             </div>
@@ -871,16 +987,34 @@
             </button>
         </div>
 
-        <!-- ─── SCROLL BOTTOM ─── -->
+        <!-- Scroll bottom -->
         <button class="scroll-bottom" id="scrollBottomBtn" aria-label="Scroll down">
             <i class="fas fa-chevron-down"></i>
         </button>
 
-        <!-- ─── FOOTER ─── -->
+        <!-- Footer -->
         <div class="chat-footer">
             <span class="footer-icon"><i class="fas fa-shield-alt"></i></span>
-            <span>© Samiul Alam · <a href="#">CareAssist v3</a></span>
+            <span>© Samiul Alam · <a href="#" id="poweredByLink">Powered by Gemini</a></span>
             <span class="footer-icon"><i class="fas fa-bolt"></i></span>
+        </div>
+    </div>
+
+    <!-- ─── SETTINGS MODAL ─── -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-sliders-h"></i> Settings</h2>
+
+            <label for="apiKeyInput">Gemini API Key</label>
+            <input type="password" id="apiKeyInput" placeholder="Enter your API key" />
+
+            <label for="systemPromptInput">System Prompt (customise your assistant)</label>
+            <textarea id="systemPromptInput" rows="4">You are Samiul Alam's personal assistant. You are helpful, friendly, and concise. You respond in a warm and professional tone. You have expertise in customer care, tech support, and general assistance. Keep responses clear and actionable.</textarea>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" id="closeSettingsBtn">Close</button>
+                <button class="btn-primary" id="saveSettingsBtn">Save</button>
+            </div>
         </div>
     </div>
 
@@ -895,97 +1029,25 @@
             const typingIndicator = document.getElementById('typingIndicator');
             const quickReplies = document.getElementById('quickReplies');
             const scrollBottomBtn = document.getElementById('scrollBottomBtn');
-            const refreshBtn = document.getElementById('refreshBtn');
-            const cmdToggleBtn = document.getElementById('cmdToggleBtn');
-            const cmdToggleBtn2 = document.getElementById('cmdToggleBtn2');
+            const clearChatBtn = document.getElementById('clearChatBtn');
+            const settingsBtn = document.getElementById('settingsBtn');
+            const settingsModal = document.getElementById('settingsModal');
+            const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+            const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+            const apiKeyInput = document.getElementById('apiKeyInput');
+            const systemPromptInput = document.getElementById('systemPromptInput');
+            const statusText = document.getElementById('statusText');
+            const poweredByLink = document.getElementById('poweredByLink');
 
             // ── State ──
             let isProcessing = false;
-            let conversationCount = 0;
+            let conversationHistory = []; // array of { role: 'user'|'model', parts: [{ text }] }
+            let apiKey = '';
+            let systemPrompt = '';
+            let isFirstMessage = true;
 
-            // ── Rich Knowledge Base with categories & icons ──
-            const knowledge = [{
-                keywords: ['hello', 'hi', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening'],
-                icon: 'fa-hand-peace',
-                reply: `Hello there! 👋 I'm <strong>Samiul Alam</strong>, your personal Care Assistant. I'm here to help with orders, payments, returns, tech issues, and more. What can I do for you today?`
-            }, {
-                keywords: ['order', 'orders', 'purchase', 'buy', 'bought', 'purchased'],
-                icon: 'fa-box',
-                reply: `📦 <strong>Order assistance</strong> — I'd be happy to help! Please share your order number (e.g., #SA-12345). I can check status, tracking, modify items, or cancel if needed. Just let me know what you need!`
-            }, {
-                keywords: ['payment', 'pay', 'card', 'credit', 'debit', 'billing', 'charged', 'invoice'],
-                icon: 'fa-credit-card',
-                reply: `💳 <strong>Payment support</strong> — For your security, check your bank statement first. If you see an unknown charge, need a refund, or have billing questions, I'll guide you step by step. What's the issue?`
-            }, {
-                keywords: ['return', 'refund', 'exchange', 'returning', 'send back', 'replacement'],
-                icon: 'fa-undo-alt',
-                reply: `🔄 <strong>Returns & exchanges</strong> — You have <strong>30 days</strong> from delivery. I'll need your order number and reason. Once approved, we'll email a prepaid shipping label. Ready to start?`
-            }, {
-                keywords: ['tech', 'technical', 'support', 'website', 'app', 'login', 'password', 'error', 'bug',
-                    'crash', 'loading'
-                ],
-                icon: 'fa-laptop-code',
-                reply: `🖥️ <strong>Technical support</strong> — Tell me what's happening. Login trouble? App crash? Error message? I'll walk you through fixes. For urgent issues, I can escalate to our senior tech team.`
-            }, {
-                keywords: ['shipping', 'delivery', 'track', 'tracking', 'arrive', 'when', 'ship', 'courier'],
-                icon: 'fa-truck',
-                reply: `🚚 <strong>Shipping & tracking</strong> — Standard delivery is 3-5 business days, Express is 1-2 days. Provide your order number and I'll give you the real-time tracking link and estimated arrival.`
-            }, {
-                keywords: ['discount', 'offer', 'promo', 'coupon', 'deal', 'sale', 'voucher'],
-                icon: 'fa-tags',
-                reply: `🏷️ <strong>Discounts & offers</strong> — Use code <strong>WELCOME10</strong> for 10% off your first order! Also, subscribe to our newsletter for exclusive deals. Want me to check for active promos on your items?`
-            }, {
-                keywords: ['cancel', 'cancellation', 'change', 'modify', 'update', 'edit'],
-                icon: 'fa-pen',
-                reply: `✏️ <strong>Order changes</strong> — I can help cancel or modify your order if it hasn't shipped yet. Please share your order number and what you'd like to change. I'll process it right away.`
-            }, {
-                keywords: ['feedback', 'complaint', 'issue', 'problem', 'bad', 'disappointed', 'suggestion'],
-                icon: 'fa-comment-dots',
-                reply: `📝 <strong>Feedback & concerns</strong> — I'm truly sorry if you've had a bad experience. Please tell me what happened. I'll make sure your feedback reaches our team and we'll work to make it right.`
-            }, {
-                keywords: ['agent', 'human', 'real person', 'speak to', 'manager', 'escalate'],
-                icon: 'fa-user-tie',
-                reply: `👤 <strong>Escalate to human</strong> — I understand. I'll connect you with a senior support agent. They'll email you within 2 hours. In the meantime, is there anything I can clarify?`
-            }, {
-                keywords: ['thanks', 'thank', 'appreciate', 'grateful', 'helpful', 'great', 'awesome'],
-                icon: 'fa-heart',
-                reply: `🌟 You're very welcome! I'm glad I could help. If you need anything else, just type or tap a quick topic. Have a fantastic day! — <strong>Samiul</strong>`
-            }, {
-                keywords: ['bye', 'goodbye', 'see you', 'later', 'peace', 'cya'],
-                icon: 'fa-wave-square',
-                reply: `👋 Goodbye! Thanks for chatting. I'm here 24/7 if you need me. Take care and stay awesome! — <strong>Samiul Alam</strong>`
-            }, {
-                keywords: ['help', 'support', 'assist', 'guide', 'tutorial'],
-                icon: 'fa-life-ring',
-                reply: `🆘 <strong>Help & support</strong> — I'm your assistant! You can ask about: orders, payments, returns, shipping, tech issues, discounts, cancellations, or feedback. Just type your question or use the quick topics below!`
-            }, {
-                keywords: ['product', 'item', 'stock', 'availability', 'size', 'color', 'specs'],
-                icon: 'fa-cube',
-                reply: `📦 <strong>Product info</strong> — I can check stock, sizes, colors, specs, and more. Tell me the product name or SKU and I'll look it up for you.`
-            }, {
-                keywords: ['warranty', 'guarantee', 'repair', 'broken', 'damaged'],
-                icon: 'fa-shield',
-                reply: `🛡️ <strong>Warranty & repairs</strong> — All products come with a 1-year warranty. If you have a damaged or defective item, share your order number and photos if possible. I'll start the claim process.`
-            }];
-
-            const fallbackReply =
-                `🤔 Hmm, I'm not quite sure about that. Could you rephrase or pick one of the quick topics above? I'm here for: orders, payments, returns, shipping, tech support, discounts, and more! — <strong>Samiul</strong>`;
-
-            // ── Command system ──
-            const commands = {
-                '/help': '📋 <strong>Available commands:</strong><br> /help - show this<br> /order - order help<br> /payment - payment help<br> /return - return help<br> /tech - tech support<br> /shipping - shipping info<br> /discount - coupons & deals<br> /cancel - cancel/modify order<br> /feedback - leave feedback<br> /agent - speak to human<br> /clear - clear chat<br> /about - about me',
-                '/order': '📦 I can help with your order! Please share your order number.',
-                '/payment': '💳 Payment support — tell me what happened and I\'ll guide you.',
-                '/return': '🔄 Returns — I\'ll need your order number and reason.',
-                '/tech': '🖥️ Tech support — describe the issue and I\'ll help troubleshoot.',
-                '/shipping': '🚚 Shipping — provide your order number for tracking.',
-                '/discount': '🏷️ Use WELCOME10 for 10% off! Also check your email for exclusive offers.',
-                '/cancel': '✏️ I can help cancel/modify. Share your order number and changes.',
-                '/feedback': '📝 I\'d love your feedback! Tell me what\'s on your mind.',
-                '/agent': '👤 I\'ll escalate to a human agent. They\'ll email you within 2 hours.',
-                '/clear': '🧹 Chat cleared! Starting fresh.',
-                '/about': '👨‍💻 <strong>Samiul Alam</strong> — Your personal Care Assistant. Built with ❤️ to help you 24/7. Ask me anything!'
-            };
+            // ── Constants ──
+            const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
 
             // ── Helpers ──
             function getTimestamp() {
@@ -1007,19 +1069,36 @@
                 scrollBottomBtn.classList.toggle('visible', !atBottom && messagesArea.scrollHeight > messagesArea.clientHeight);
             }
 
-            // ── Render message ──
+            // ── Render message (supports markdown) ──
             function addMessage(text, sender = 'bot', icon = null) {
                 const div = document.createElement('div');
                 div.className = `message ${sender}`;
 
                 const content = document.createElement('div');
-                if (icon && sender === 'bot') {
-                    content.innerHTML = `<span class="msg-icon"><i class="fas ${icon}"></i></span> ${text}`;
-                } else if (icon && sender === 'user') {
-                    content.innerHTML = `<span class="msg-icon"><i class="fas ${icon}"></i></span> ${text}`;
-                } else {
-                    content.innerHTML = text;
+                if (icon) {
+                    const iconSpan = document.createElement('span');
+                    iconSpan.className = 'msg-icon';
+                    iconSpan.innerHTML = `<i class="fas ${icon}"></i>`;
+                    content.appendChild(iconSpan);
                 }
+
+                // For bot messages, render markdown
+                if (sender === 'bot') {
+                    const markdownDiv = document.createElement('div');
+                    markdownDiv.className = 'markdown-content';
+                    // Use marked to render markdown
+                    if (typeof marked !== 'undefined') {
+                        markdownDiv.innerHTML = marked.parse(text);
+                    } else {
+                        markdownDiv.textContent = text;
+                    }
+                    content.appendChild(markdownDiv);
+                } else {
+                    const textNode = document.createElement('span');
+                    textNode.textContent = text;
+                    content.appendChild(textNode);
+                }
+
                 div.appendChild(content);
 
                 const time = document.createElement('span');
@@ -1032,7 +1111,7 @@
                 toggleScrollButton();
             }
 
-            // ── Show / hide typing ──
+            // ── Typing ──
             function showTyping() {
                 typingIndicator.style.display = 'flex';
                 scrollToBottom(true);
@@ -1042,169 +1121,252 @@
                 typingIndicator.style.display = 'none';
             }
 
-            // ── Find best reply ──
-            function getBotReply(userMsg) {
-                const lower = userMsg.toLowerCase().trim();
-
-                // Check for command
-                if (lower.startsWith('/')) {
-                    const cmd = lower.split(' ')[0];
-                    if (commands[cmd]) {
-                        return commands[cmd];
-                    }
-                    return `❓ Unknown command. Type <strong>/help</strong> to see all commands.`;
+            // ── Update status ──
+            function setStatus(text, isOnline = true) {
+                statusText.textContent = text;
+                const dot = document.querySelector('.status-dot');
+                if (dot) {
+                    dot.style.background = isOnline ? '#2ecc71' : '#e74c3c';
                 }
-
-                // Check knowledge base
-                for (const item of knowledge) {
-                    for (const kw of item.keywords) {
-                        if (lower.includes(kw)) {
-                            return item.reply;
-                        }
-                    }
-                }
-
-                // Check if it's a question
-                if (lower.includes('?')) {
-                    return `❓ Good question! Let me think... Could you give me more details? Or try one of the quick topics above. I'm here to help! — <strong>Samiul</strong>`;
-                }
-
-                return fallbackReply;
             }
 
-            // ── Get icon for user message ──
-            function getIconForMessage(text) {
-                const lower = text.toLowerCase();
-                for (const item of knowledge) {
-                    for (const kw of item.keywords) {
-                        if (lower.includes(kw)) {
-                            return item.icon || 'fa-comment';
-                        }
-                    }
+            // ── Load settings from localStorage ──
+            function loadSettings() {
+                const savedKey = localStorage.getItem('gemini_api_key');
+                const savedPrompt = localStorage.getItem('gemini_system_prompt');
+                if (savedKey) {
+                    apiKeyInput.value = savedKey;
+                    apiKey = savedKey;
                 }
-                if (lower.startsWith('/')) return 'fa-terminal';
-                return 'fa-user';
+                if (savedPrompt) {
+                    systemPromptInput.value = savedPrompt;
+                    systemPrompt = savedPrompt;
+                } else {
+                    systemPrompt = systemPromptInput.value;
+                }
+            }
+
+            function saveSettings() {
+                const key = apiKeyInput.value.trim();
+                const prompt = systemPromptInput.value.trim();
+                if (key) {
+                    localStorage.setItem('gemini_api_key', key);
+                    apiKey = key;
+                } else {
+                    localStorage.removeItem('gemini_api_key');
+                    apiKey = '';
+                }
+                localStorage.setItem('gemini_system_prompt', prompt);
+                systemPrompt = prompt;
+                // Update status
+                if (apiKey) {
+                    setStatus('Online', true);
+                } else {
+                    setStatus('API key missing', false);
+                }
+                closeModal();
+                // If no API key, show a warning in chat?
+                if (!apiKey) {
+                    addMessage('⚠️ Please set your Gemini API key in Settings to start chatting.', 'bot', 'fa-exclamation-triangle');
+                }
+            }
+
+            // ── Modal controls ──
+            function openModal() {
+                settingsModal.classList.add('active');
+                apiKeyInput.focus();
+            }
+
+            function closeModal() {
+                settingsModal.classList.remove('active');
+            }
+
+            // ── Call Gemini API ──
+            async function callGemini(userMessage) {
+                if (!apiKey) {
+                    throw new Error('API key not set. Please configure in Settings.');
+                }
+
+                // Add user message to history
+                conversationHistory.push({
+                    role: 'user',
+                    parts: [{ text: userMessage }]
+                });
+
+                // Build request payload
+                const payload = {
+                    system_instruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                    contents: conversationHistory,
+                    generationConfig: {
+                        temperature: 0.7,
+                        maxOutputTokens: 800,
+                    }
+                };
+
+                const url = `${GEMINI_API_URL}?key=${apiKey}`;
+
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(payload),
+                    });
+
+                    if (!response.ok) {
+                        let errorMsg = `API error: ${response.status}`;
+                        try {
+                            const errData = await response.json();
+                            if (errData.error && errData.error.message) {
+                                errorMsg = errData.error.message;
+                            }
+                        } catch (_) {}
+                        throw new Error(errorMsg);
+                    }
+
+                    const data = await response.json();
+                    // Extract text from response
+                    const candidates = data.candidates;
+                    if (candidates && candidates.length > 0 && candidates[0].content && candidates[0].content.parts) {
+                        const parts = candidates[0].content.parts;
+                        const replyText = parts.map(p => p.text).join(' ');
+                        // Add assistant reply to history
+                        conversationHistory.push({
+                            role: 'model',
+                            parts: [{ text: replyText }]
+                        });
+                        return replyText;
+                    } else {
+                        throw new Error('Unexpected response format from Gemini.');
+                    }
+                } catch (error) {
+                    console.error('Gemini API error:', error);
+                    throw error;
+                }
             }
 
             // ── Process user message ──
-            function processUserMessage(text) {
+            async function processUserMessage(text) {
                 if (isProcessing) return;
                 if (!text || text.trim() === '') return;
-
                 const trimmed = text.trim();
                 if (trimmed.length === 0) return;
 
-                // Handle /clear command instantly
+                // Check for local commands
                 if (trimmed.toLowerCase() === '/clear') {
-                    resetConversation();
-                    addMessage('🧹 Chat cleared! How can I help you?', 'bot', 'fa-broom');
+                    clearChat();
+                    return;
+                }
+                if (trimmed.toLowerCase() === '/settings') {
+                    openModal();
+                    return;
+                }
+                if (trimmed.toLowerCase() === '/help') {
+                    const helpMsg =
+                        '📋 <strong>Available commands:</strong><br> /help - show this<br> /clear - clear chat<br> /settings - open settings<br><br>Just type your question normally for AI assistance.';
+                    addMessage(helpMsg, 'bot', 'fa-terminal');
                     return;
                 }
 
-                // Add user message with appropriate icon
-                const userIcon = getIconForMessage(trimmed);
-                addMessage(trimmed, 'user', userIcon);
+                // Check if API key exists
+                if (!apiKey) {
+                    addMessage('⚠️ Please set your Gemini API key in Settings (click the gear icon) to start chatting.', 'bot',
+                        'fa-exclamation-triangle');
+                    openModal();
+                    return;
+                }
 
+                // Add user message
+                addMessage(trimmed, 'user', 'fa-user');
+
+                // Clear input and disable
                 chatInput.value = '';
                 chatInput.disabled = true;
                 sendBtn.disabled = true;
                 isProcessing = true;
 
                 showTyping();
+                setStatus('Thinking...', true);
 
-                const delay = 500 + Math.random() * 800;
-                setTimeout(() => {
+                try {
+                    const reply = await callGemini(trimmed);
                     hideTyping();
-
-                    const reply = getBotReply(trimmed);
-                    // Find icon for bot reply
-                    let botIcon = 'fa-robot';
-                    for (const item of knowledge) {
-                        for (const kw of item.keywords) {
-                            if (trimmed.toLowerCase().includes(kw)) {
-                                botIcon = item.icon || 'fa-robot';
-                                break;
-                            }
-                        }
-                    }
-                    if (trimmed.toLowerCase().startsWith('/')) botIcon = 'fa-terminal';
-
-                    addMessage(reply, 'bot', botIcon);
-
+                    addMessage(reply, 'bot', 'fa-robot');
+                } catch (error) {
+                    hideTyping();
+                    const errorMsg = error.message || 'Unknown error occurred.';
+                    addMessage(`❌ Sorry, I encountered an error: ${errorMsg}. Please check your API key or try again.`, 'bot',
+                        'fa-exclamation-circle');
+                    setStatus('Error', false);
+                } finally {
                     isProcessing = false;
                     chatInput.disabled = false;
                     sendBtn.disabled = false;
                     chatInput.focus();
+                    setStatus('Online', true);
                     toggleScrollButton();
-                    conversationCount++;
-                }, delay);
-            }
-
-            // ── Send handler ──
-            function handleSend() {
-                const text = chatInput.value;
-                processUserMessage(text);
-            }
-
-            // ── Quick reply handler ──
-            function handleQuickReply(e) {
-                const btn = e.currentTarget;
-                const msg = btn.dataset.msg;
-                if (msg) {
-                    processUserMessage(msg);
                 }
             }
 
-            // ── Reset conversation ──
-            function resetConversation() {
+            // ── Clear chat ──
+            function clearChat() {
                 if (isProcessing) return;
                 while (messagesArea.firstChild) {
                     messagesArea.removeChild(messagesArea.firstChild);
                 }
-                conversationCount = 0;
-
+                conversationHistory = [];
+                isFirstMessage = true;
                 const welcome =
-                    `👋 <strong>Welcome!</strong> I'm <strong>Samiul Alam</strong>, your personal Care Assistant. <br> How can I help you today? Type a message, use <strong>/help</strong> for commands, or tap a quick topic below.`;
+                    '👋 <strong>Welcome!</strong> I\'m <strong>Samiul Alam</strong>\'s AI assistant. How can I help you today? Ask me anything!';
                 addMessage(welcome, 'bot', 'fa-hand-peace');
-
-                chatInput.value = '';
-                chatInput.disabled = false;
-                sendBtn.disabled = false;
-                chatInput.focus();
+                scrollToBottom(false);
                 toggleScrollButton();
             }
 
-            // ── Show command help in chat ──
-            function showCommandHelp() {
-                const helpText =
-                    `📋 <strong>Available commands</strong> (type in chat):<br><br>` +
-                    Object.entries(commands).map(([cmd, desc]) =>
-                        `<span style="color:var(--gold);font-weight:600;">${cmd}</span> — ${desc.split('—')[0].trim()}`
-                    ).join('<br>') +
-                    `<br><br>💡 <em>Just type the command and press send!</em>`;
-                addMessage(helpText, 'bot', 'fa-terminal');
-            }
-
-            // ── Init ──
+            // ── Initialize ──
             function init() {
-                // Welcome
+                // Load settings
+                loadSettings();
+
+                // Show welcome
                 const welcome =
-                    `👋 <strong>Welcome!</strong> I'm <strong>Samiul Alam</strong>, your personal Care Assistant. <br> How can I help you today? Type a message, use <strong>/help</strong> for commands, or tap a quick topic below.`;
+                    '👋 <strong>Welcome!</strong> I\'m <strong>Samiul Alam</strong>\'s AI assistant. How can I help you today? Ask me anything!';
                 addMessage(welcome, 'bot', 'fa-hand-peace');
 
+                // If no API key, prompt to set
+                if (!apiKey) {
+                    addMessage('🔑 To get started, please set your Gemini API key in Settings (gear icon).', 'bot',
+                        'fa-key');
+                    setStatus('API key missing', false);
+                } else {
+                    setStatus('Online', true);
+                }
+
                 // Event listeners
-                sendBtn.addEventListener('click', handleSend);
+                sendBtn.addEventListener('click', () => {
+                    const text = chatInput.value;
+                    processUserMessage(text);
+                });
 
                 chatInput.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter') {
                         e.preventDefault();
-                        handleSend();
+                        const text = chatInput.value;
+                        processUserMessage(text);
                     }
                 });
 
                 // Quick replies
                 document.querySelectorAll('.qr-btn').forEach(btn => {
-                    btn.addEventListener('click', handleQuickReply);
+                    btn.addEventListener('click', (e) => {
+                        const msg = e.currentTarget.dataset.msg;
+                        if (msg) {
+                            processUserMessage(msg);
+                        }
+                    });
                 });
 
                 // Scroll button
@@ -1214,25 +1376,34 @@
 
                 messagesArea.addEventListener('scroll', toggleScrollButton);
 
-                // Refresh / reset
-                refreshBtn.addEventListener('click', () => {
-                    if (confirm('Start a new conversation?')) {
-                        resetConversation();
+                // Clear chat
+                clearChatBtn.addEventListener('click', () => {
+                    if (confirm('Clear the conversation?')) {
+                        clearChat();
                     }
                 });
 
-                // Command toggle buttons
-                const showCmd = () => {
-                    showCommandHelp();
-                    chatInput.focus();
-                };
-                cmdToggleBtn.addEventListener('click', showCmd);
-                cmdToggleBtn2.addEventListener('click', showCmd);
+                // Settings
+                settingsBtn.addEventListener('click', openModal);
+                closeSettingsBtn.addEventListener('click', closeModal);
+                saveSettingsBtn.addEventListener('click', saveSettings);
+
+                // Close modal on overlay click
+                settingsModal.addEventListener('click', (e) => {
+                    if (e.target === settingsModal) closeModal();
+                });
+
+                // Powered by link (just a placeholder)
+                poweredByLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    addMessage('🔗 I\'m powered by Google\'s Gemini AI. Learn more at <a href="https://deepmind.google/technologies/gemini/" target="_blank">deepmind.google</a>',
+                        'bot', 'fa-globe');
+                });
 
                 // Focus input
                 chatInput.focus();
 
-                // Resize handler
+                // Resize
                 window.addEventListener('resize', toggleScrollButton);
 
                 // Click container to focus input
@@ -1242,8 +1413,8 @@
                     chatInput.focus();
                 });
 
-                // Auto-scroll on load
-                setTimeout(scrollToBottom, 200);
+                // Auto-scroll after load
+                setTimeout(scrollToBottom, 300);
             }
 
             document.addEventListener('DOMContentLoaded', init);
