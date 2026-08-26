@@ -1006,10 +1006,14 @@
             <h2><i class="fas fa-sliders-h"></i> Settings</h2>
 
             <label for="apiKeyInput">Gemini API Key</label>
-            <input type="password" id="apiKeyInput" placeholder="Enter your API key" />
+            <input type="password" id="apiKeyInput" placeholder="Paste your API key here (starts with AQ.Ab8...)" />
 
             <label for="systemPromptInput">System Prompt (customise your assistant)</label>
             <textarea id="systemPromptInput" rows="4">You are Samiul Alam's personal assistant. You are helpful, friendly, and concise. You respond in a warm and professional tone. You have expertise in customer care, tech support, and general assistance. Keep responses clear and actionable.</textarea>
+
+            <div style="margin-top:12px;font-size:12px;color:var(--text-muted);">
+                <i class="fas fa-info-circle"></i> Your API key is stored only in your browser (localStorage).
+            </div>
 
             <div class="modal-actions">
                 <button class="btn-secondary" id="closeSettingsBtn">Close</button>
@@ -1041,10 +1045,9 @@
 
             // ── State ──
             let isProcessing = false;
-            let conversationHistory = []; // array of { role: 'user'|'model', parts: [{ text }] }
+            let conversationHistory = [];
             let apiKey = '';
             let systemPrompt = '';
-            let isFirstMessage = true;
 
             // ── Constants ──
             const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
@@ -1069,7 +1072,7 @@
                 scrollBottomBtn.classList.toggle('visible', !atBottom && messagesArea.scrollHeight > messagesArea.clientHeight);
             }
 
-            // ── Render message (supports markdown) ──
+            // ── Render message ──
             function addMessage(text, sender = 'bot', icon = null) {
                 const div = document.createElement('div');
                 div.className = `message ${sender}`;
@@ -1082,11 +1085,9 @@
                     content.appendChild(iconSpan);
                 }
 
-                // For bot messages, render markdown
                 if (sender === 'bot') {
                     const markdownDiv = document.createElement('div');
                     markdownDiv.className = 'markdown-content';
-                    // Use marked to render markdown
                     if (typeof marked !== 'undefined') {
                         markdownDiv.innerHTML = marked.parse(text);
                     } else {
@@ -1111,7 +1112,6 @@
                 toggleScrollButton();
             }
 
-            // ── Typing ──
             function showTyping() {
                 typingIndicator.style.display = 'flex';
                 scrollToBottom(true);
@@ -1121,7 +1121,6 @@
                 typingIndicator.style.display = 'none';
             }
 
-            // ── Update status ──
             function setStatus(text, isOnline = true) {
                 statusText.textContent = text;
                 const dot = document.querySelector('.status-dot');
@@ -1130,7 +1129,7 @@
                 }
             }
 
-            // ── Load settings from localStorage ──
+            // ── Load / Save settings ──
             function loadSettings() {
                 const savedKey = localStorage.getItem('gemini_api_key');
                 const savedPrompt = localStorage.getItem('gemini_system_prompt');
@@ -1158,16 +1157,16 @@
                 }
                 localStorage.setItem('gemini_system_prompt', prompt);
                 systemPrompt = prompt;
-                // Update status
                 if (apiKey) {
                     setStatus('Online', true);
                 } else {
                     setStatus('API key missing', false);
                 }
                 closeModal();
-                // If no API key, show a warning in chat?
                 if (!apiKey) {
                     addMessage('⚠️ Please set your Gemini API key in Settings to start chatting.', 'bot', 'fa-exclamation-triangle');
+                } else {
+                    addMessage('✅ API key saved! You can now chat with the AI.', 'bot', 'fa-check-circle');
                 }
             }
 
@@ -1187,13 +1186,11 @@
                     throw new Error('API key not set. Please configure in Settings.');
                 }
 
-                // Add user message to history
                 conversationHistory.push({
                     role: 'user',
                     parts: [{ text: userMessage }]
                 });
 
-                // Build request payload
                 const payload = {
                     system_instruction: {
                         parts: [{ text: systemPrompt }]
@@ -1228,12 +1225,10 @@
                     }
 
                     const data = await response.json();
-                    // Extract text from response
                     const candidates = data.candidates;
                     if (candidates && candidates.length > 0 && candidates[0].content && candidates[0].content.parts) {
                         const parts = candidates[0].content.parts;
                         const replyText = parts.map(p => p.text).join(' ');
-                        // Add assistant reply to history
                         conversationHistory.push({
                             role: 'model',
                             parts: [{ text: replyText }]
@@ -1255,7 +1250,7 @@
                 const trimmed = text.trim();
                 if (trimmed.length === 0) return;
 
-                // Check for local commands
+                // Local commands
                 if (trimmed.toLowerCase() === '/clear') {
                     clearChat();
                     return;
@@ -1271,7 +1266,6 @@
                     return;
                 }
 
-                // Check if API key exists
                 if (!apiKey) {
                     addMessage('⚠️ Please set your Gemini API key in Settings (click the gear icon) to start chatting.', 'bot',
                         'fa-exclamation-triangle');
@@ -1281,8 +1275,6 @@
 
                 // Add user message
                 addMessage(trimmed, 'user', 'fa-user');
-
-                // Clear input and disable
                 chatInput.value = '';
                 chatInput.disabled = true;
                 sendBtn.disabled = true;
@@ -1318,7 +1310,6 @@
                     messagesArea.removeChild(messagesArea.firstChild);
                 }
                 conversationHistory = [];
-                isFirstMessage = true;
                 const welcome =
                     '👋 <strong>Welcome!</strong> I\'m <strong>Samiul Alam</strong>\'s AI assistant. How can I help you today? Ask me anything!';
                 addMessage(welcome, 'bot', 'fa-hand-peace');
@@ -1326,20 +1317,16 @@
                 toggleScrollButton();
             }
 
-            // ── Initialize ──
+            // ── Init ──
             function init() {
-                // Load settings
                 loadSettings();
 
-                // Show welcome
                 const welcome =
                     '👋 <strong>Welcome!</strong> I\'m <strong>Samiul Alam</strong>\'s AI assistant. How can I help you today? Ask me anything!';
                 addMessage(welcome, 'bot', 'fa-hand-peace');
 
-                // If no API key, prompt to set
                 if (!apiKey) {
-                    addMessage('🔑 To get started, please set your Gemini API key in Settings (gear icon).', 'bot',
-                        'fa-key');
+                    addMessage('🔑 To get started, please set your Gemini API key in Settings (gear icon).', 'bot', 'fa-key');
                     setStatus('API key missing', false);
                 } else {
                     setStatus('Online', true);
@@ -1347,73 +1334,56 @@
 
                 // Event listeners
                 sendBtn.addEventListener('click', () => {
-                    const text = chatInput.value;
-                    processUserMessage(text);
+                    processUserMessage(chatInput.value);
                 });
 
                 chatInput.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter') {
                         e.preventDefault();
-                        const text = chatInput.value;
-                        processUserMessage(text);
+                        processUserMessage(chatInput.value);
                     }
                 });
 
-                // Quick replies
                 document.querySelectorAll('.qr-btn').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         const msg = e.currentTarget.dataset.msg;
-                        if (msg) {
-                            processUserMessage(msg);
-                        }
+                        if (msg) processUserMessage(msg);
                     });
                 });
 
-                // Scroll button
                 scrollBottomBtn.addEventListener('click', () => {
                     messagesArea.scrollTo({ top: messagesArea.scrollHeight, behavior: 'smooth' });
                 });
 
                 messagesArea.addEventListener('scroll', toggleScrollButton);
 
-                // Clear chat
                 clearChatBtn.addEventListener('click', () => {
-                    if (confirm('Clear the conversation?')) {
-                        clearChat();
-                    }
+                    if (confirm('Clear the conversation?')) clearChat();
                 });
 
-                // Settings
                 settingsBtn.addEventListener('click', openModal);
                 closeSettingsBtn.addEventListener('click', closeModal);
                 saveSettingsBtn.addEventListener('click', saveSettings);
 
-                // Close modal on overlay click
                 settingsModal.addEventListener('click', (e) => {
                     if (e.target === settingsModal) closeModal();
                 });
 
-                // Powered by link (just a placeholder)
                 poweredByLink.addEventListener('click', (e) => {
                     e.preventDefault();
                     addMessage('🔗 I\'m powered by Google\'s Gemini AI. Learn more at <a href="https://deepmind.google/technologies/gemini/" target="_blank">deepmind.google</a>',
                         'bot', 'fa-globe');
                 });
 
-                // Focus input
                 chatInput.focus();
-
-                // Resize
                 window.addEventListener('resize', toggleScrollButton);
 
-                // Click container to focus input
                 document.querySelector('.chat-container').addEventListener('click', (e) => {
                     if (e.target.closest('.input-area') || e.target.closest('.quick-replies') ||
                         e.target.closest('.chat-header')) return;
                     chatInput.focus();
                 });
 
-                // Auto-scroll after load
                 setTimeout(scrollToBottom, 300);
             }
 
