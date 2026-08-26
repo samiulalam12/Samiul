@@ -1,1677 +1,905 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Samiul Alam · Personal Profile</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
-
-    <style>
-        /* ===== CSS Variables / Theme ===== */
-        :root {
-            --color-bg: #fafafa;
-            --color-surface: #ffffff;
-            --color-surface-alt: #f5f7fa;
-            --color-primary: #2563eb;
-            --color-primary-light: #3b82f6;
-            --color-primary-subtle: #eff6ff;
-            --color-primary-ring: rgba(37, 99, 235, 0.25);
-            --color-text: #0f172a;
-            --color-text-secondary: #475569;
-            --color-text-muted: #94a3b8;
-            --color-border: #e9edf2;
-            --color-border-light: #f0f2f5;
-            --color-shadow: rgba(0, 0, 0, 0.04);
-            --color-shadow-hover: rgba(0, 0, 0, 0.08);
-            --color-card-border: rgba(0, 0, 0, 0.04);
-            --color-icon-bg: #eff6ff;
-            --color-input-bg: #ffffff;
-            --radius-lg: 24px;
-            --radius-md: 16px;
-            --radius-sm: 12px;
-            --radius-full: 9999px;
-            --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.08);
-            --max-width: 720px;
-        }
-
-        /* Dark Mode */
-        [data-theme="dark"] {
-            --color-bg: #0b1120;
-            --color-surface: #14203a;
-            --color-surface-alt: #1a2747;
-            --color-primary: #3b82f6;
-            --color-primary-light: #60a5fa;
-            --color-primary-subtle: #1a2747;
-            --color-primary-ring: rgba(59, 130, 246, 0.3);
-            --color-text: #f1f5f9;
-            --color-text-secondary: #94a3b8;
-            --color-text-muted: #64748b;
-            --color-border: #1e2d4a;
-            --color-border-light: #1a2747;
-            --color-shadow: rgba(0, 0, 0, 0.3);
-            --color-shadow-hover: rgba(0, 0, 0, 0.5);
-            --color-card-border: rgba(255, 255, 255, 0.04);
-            --color-icon-bg: #1a2747;
-            --color-input-bg: #0b1120;
-        }
-
-        /* ===== Reset & Base ===== */
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            font-family: var(--font);
-            background: var(--color-bg);
-            color: var(--color-text);
-            line-height: 1.6;
-            transition: background var(--transition), color var(--transition);
-            padding: 0 20px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* ===== Container ===== */
-        .container {
-            max-width: var(--max-width);
-            width: 100%;
-            padding: 28px 0 20px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* ===== Scrollbar ===== */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--color-bg);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--color-primary);
-            border-radius: 20px;
-        }
-
-        /* ===== Navigation ===== */
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 6px 0 18px;
-            border-bottom: 1px solid var(--color-border-light);
-            margin-bottom: 24px;
-            transition: border-color var(--transition);
-        }
-
-        .nav-brand {
-            font-weight: 600;
-            font-size: clamp(1rem, 2.5vw, 1.2rem);
-            letter-spacing: -0.02em;
-            color: var(--color-text);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-brand span {
-            color: var(--color-primary);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--color-text-secondary);
-            text-decoration: none;
-            padding: 6px 14px;
-            border-radius: var(--radius-full);
-            transition: all var(--transition);
-            letter-spacing: -0.01em;
-        }
-
-        .nav-links a:hover {
-            color: var(--color-primary);
-            background: var(--color-primary-subtle);
-        }
-
-        /* Theme toggle */
-        .theme-toggle {
-            background: var(--color-surface-alt);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-full);
-            width: 38px;
-            height: 38px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--color-text-secondary);
-            font-size: 1.05rem;
-            transition: all var(--transition);
-            padding: 0;
-            flex-shrink: 0;
-            margin-left: 4px;
-        }
-
-        .theme-toggle:hover {
-            background: var(--color-primary-subtle);
-            color: var(--color-primary);
-            border-color: var(--color-primary);
-        }
-
-        .theme-toggle svg {
-            width: 20px;
-            height: 20px;
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .theme-toggle:hover svg {
-            transform: rotate(30deg);
-        }
-
-        /* ===== Hero ===== */
-        .hero {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding: 12px 0 20px;
-        }
-
-        /* Profile Image */
-        .profile-wrapper {
-            position: relative;
-            width: clamp(120px, 28vw, 170px);
-            height: clamp(120px, 28vw, 170px);
-            margin-bottom: 22px;
-            flex-shrink: 0;
-        }
-
-        .profile-ring {
-            position: absolute;
-            inset: -6px;
-            border-radius: 50%;
-            border: 2.5px solid var(--color-primary);
-            opacity: 0.3;
-            transition: opacity var(--transition), transform var(--transition);
-        }
-
-        .profile-ring-2 {
-            position: absolute;
-            inset: -12px;
-            border-radius: 50%;
-            border: 1.5px solid var(--color-primary);
-            opacity: 0.12;
-            transition: opacity var(--transition), transform var(--transition);
-        }
-
-        .profile-wrapper:hover .profile-ring {
-            opacity: 0.5;
-            transform: scale(1.02);
-        }
-
-        .profile-wrapper:hover .profile-ring-2 {
-            opacity: 0.2;
-            transform: scale(1.04);
-        }
-
-        .profile-image {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            background: var(--color-primary-subtle);
-            border: 3px solid var(--color-surface);
-            box-shadow: 0 8px 40px rgba(37, 99, 235, 0.12), 0 2px 12px rgba(0, 0, 0, 0.04);
-            transition: box-shadow var(--transition), transform var(--transition);
-            display: block;
-        }
-
-        .profile-wrapper:hover .profile-image {
-            box-shadow: 0 12px 56px rgba(37, 99, 235, 0.18), 0 4px 20px rgba(0, 0, 0, 0.06);
-            transform: scale(1.01);
-        }
-
-        .profile-image-placeholder {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: linear-gradient(145deg, var(--color-primary-subtle), var(--color-surface));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: clamp(2.6rem, 7vw, 4rem);
-            font-weight: 500;
-            color: var(--color-primary);
-            border: 3px solid var(--color-surface);
-            box-shadow: 0 8px 40px rgba(37, 99, 235, 0.10);
-            transition: box-shadow var(--transition);
-        }
-
-        .hero-name {
-            font-size: clamp(2rem, 6vw, 3.2rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.12;
-            margin-bottom: 4px;
-            color: var(--color-text);
-        }
-
-        .hero-subtitle {
-            font-size: clamp(0.95rem, 2.2vw, 1.25rem);
-            font-weight: 500;
-            color: var(--color-primary);
-            letter-spacing: -0.01em;
-            margin-bottom: 8px;
-        }
-
-        .hero-tagline {
-            font-size: clamp(0.95rem, 2vw, 1.1rem);
-            color: var(--color-text-secondary);
-            max-width: 480px;
-            margin: 4px auto 20px;
-            font-weight: 400;
-            letter-spacing: -0.01em;
-            line-height: 1.6;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin-top: 4px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 30px;
-            border-radius: var(--radius-full);
-            font-weight: 600;
-            font-size: 0.95rem;
-            font-family: var(--font);
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: all var(--transition);
-            letter-spacing: -0.01em;
-            background: var(--color-surface);
-            color: var(--color-text);
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--color-border);
-            line-height: 1;
-        }
-
-        .btn-primary {
-            background: var(--color-primary);
-            color: #fff;
-            border-color: var(--color-primary);
-            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
-        }
-
-        .btn-primary:hover {
-            background: var(--color-primary-light);
-            border-color: var(--color-primary-light);
-            box-shadow: 0 8px 28px rgba(37, 99, 235, 0.32);
-            transform: translateY(-2px);
-        }
-
-        .btn-primary:active {
-            transform: translateY(0px);
-        }
-
-        .btn-secondary {
-            background: var(--color-surface);
-            color: var(--color-text);
-            border-color: var(--color-border);
-        }
-
-        .btn-secondary:hover {
-            background: var(--color-primary-subtle);
-            border-color: var(--color-primary);
-            color: var(--color-primary);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .btn-secondary:active {
-            transform: translateY(0px);
-        }
-
-        .btn .arrow {
-            display: inline-block;
-            transition: transform var(--transition);
-        }
-
-        .btn:hover .arrow {
-            transform: translateX(4px);
-        }
-
-        .btn-primary .arrow {
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        /* ===== Section common ===== */
-        .section {
-            padding: 36px 0 10px;
-            border-bottom: 1px solid var(--color-border-light);
-            transition: border-color var(--transition);
-        }
-
-        .section:last-of-type {
-            border-bottom: none;
-        }
-
-        .section-title {
-            font-size: clamp(0.7rem, 1.4vw, 0.8rem);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            font-weight: 600;
-            color: var(--color-text-muted);
-            margin-bottom: 16px;
-        }
-
-        /* ===== Quick Info ===== */
-        .quick-info {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 10px 20px;
-            padding: 4px 0 2px;
-        }
-
-        .quick-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 14px;
-            background: var(--color-surface);
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--color-border-light);
-            transition: all var(--transition);
-        }
-
-        .quick-item:hover {
-            border-color: var(--color-border);
-            background: var(--color-surface-alt);
-        }
-
-        .quick-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--color-primary-subtle);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            color: var(--color-primary);
-            font-size: 0.85rem;
-            transition: background var(--transition);
-        }
-
-        .quick-label {
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            font-weight: 500;
-            color: var(--color-text-muted);
-            line-height: 1.2;
-        }
-
-        .quick-value {
-            font-size: 0.92rem;
-            font-weight: 500;
-            color: var(--color-text);
-            line-height: 1.2;
-        }
-
-        .quick-text {
-            display: flex;
-            flex-direction: column;
-            gap: 1px;
-            min-width: 0;
-        }
-
-        /* ===== About ===== */
-        .about-text {
-            font-size: clamp(1rem, 2vw, 1.1rem);
-            line-height: 1.75;
-            color: var(--color-text-secondary);
-            max-width: 640px;
-        }
-
-        .about-text strong {
-            color: var(--color-text);
-            font-weight: 600;
-        }
-
-        /* ===== Education ===== */
-        .edu-block {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .edu-title {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--color-text);
-            letter-spacing: -0.01em;
-        }
-
-        .edu-meta {
-            font-size: 0.95rem;
-            color: var(--color-text-secondary);
-        }
-
-        .edu-subjects {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 12px;
-            margin-top: 6px;
-            font-size: 0.92rem;
-            color: var(--color-text-secondary);
-        }
-
-        .edu-subjects span {
-            display: inline;
-        }
-
-        .edu-subjects .dot {
-            color: var(--color-text-muted);
-        }
-
-        /* ===== Connect ===== */
-        .connect-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-            padding: 2px 0;
-        }
-
-        .connect-card {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 16px 20px;
-            background: var(--color-surface);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--color-border-light);
-            text-decoration: none;
-            color: var(--color-text);
-            transition: all var(--transition);
-            cursor: pointer;
-            position: relative;
-        }
-
-        .connect-card:hover {
-            border-color: var(--color-primary);
-            background: var(--color-primary-subtle);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .connect-card:active {
-            transform: translateY(0px);
-        }
-
-        .connect-card .icon-wrap {
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radius-sm);
-            background: var(--color-icon-bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 1.25rem;
-            color: var(--color-primary);
-            transition: all var(--transition);
-        }
-
-        .connect-card:hover .icon-wrap {
-            background: var(--color-primary);
-            color: #fff;
-        }
-
-        .connect-card .info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .connect-card .name {
-            font-weight: 600;
-            font-size: 1rem;
-            letter-spacing: -0.01em;
-            color: var(--color-text);
-        }
-
-        .connect-card .desc {
-            font-size: 0.85rem;
-            color: var(--color-text-secondary);
-        }
-
-        .connect-card .external {
-            flex-shrink: 0;
-            color: var(--color-text-muted);
-            font-size: 0.9rem;
-            transition: all var(--transition);
-            margin-left: 4px;
-        }
-
-        .connect-card:hover .external {
-            color: var(--color-primary);
-            transform: translateX(3px);
-        }
-
-        /* ===== Contact ===== */
-        .contact-block {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 2px 0;
-        }
-
-        .contact-block p {
-            font-size: 1rem;
-            color: var(--color-text-secondary);
-        }
-
-        .btn-message {
-            padding: 14px 40px;
-            font-size: 1rem;
-        }
-
-        /* ===== Share ===== */
-        .share-block {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-            padding: 4px 0 2px;
-        }
-
-        .btn-share {
-            padding: 12px 28px;
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            color: var(--color-text);
-        }
-
-        .btn-share:hover {
-            border-color: var(--color-primary);
-            color: var(--color-primary);
-            background: var(--color-primary-subtle);
-            transform: translateY(-2px);
-        }
-
-        .share-feedback {
-            font-size: 0.9rem;
-            color: var(--color-primary);
-            font-weight: 500;
-            opacity: 0;
-            transition: opacity var(--transition);
-        }
-
-        .share-feedback.show {
-            opacity: 1;
-        }
-
-        /* ===== Footer ===== */
-        .footer {
-            margin-top: 28px;
-            padding: 24px 0 8px;
-            border-top: 1px solid var(--color-border-light);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 8px;
-            transition: border-color var(--transition);
-        }
-
-        .footer-name {
-            font-weight: 600;
-            font-size: 1rem;
-            color: var(--color-text);
-        }
-
-        .footer-tagline {
-            font-size: 0.85rem;
-            color: var(--color-text-secondary);
-        }
-
-        .footer-socials {
-            display: flex;
-            gap: 12px;
-            margin: 4px 0;
-        }
-
-        .footer-socials a {
-            color: var(--color-text-secondary);
-            text-decoration: none;
-            font-size: 1.05rem;
-            transition: all var(--transition);
-            padding: 6px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            background: var(--color-surface-alt);
-            border: 1px solid var(--color-border-light);
-        }
-
-        .footer-socials a:hover {
-            color: var(--color-primary);
-            border-color: var(--color-primary);
-            background: var(--color-primary-subtle);
-            transform: translateY(-2px);
-        }
-
-        .footer-copy {
-            font-size: 0.75rem;
-            color: var(--color-text-muted);
-            margin-top: 4px;
-        }
-
-        /* ===== Animations ===== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .hero .reveal {
-            transition-delay: 0.05s;
-        }
-        .hero .reveal:nth-child(2) {
-            transition-delay: 0.1s;
-        }
-        .hero .reveal:nth-child(3) {
-            transition-delay: 0.15s;
-        }
-        .hero .reveal:nth-child(4) {
-            transition-delay: 0.2s;
-        }
-        .hero .reveal:nth-child(5) {
-            transition-delay: 0.25s;
-        }
-
-        /* ===== Reduced Motion ===== */
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
-            }
-            .reveal {
-                opacity: 1 !important;
-                transform: none !important;
-            }
-            .btn:hover .arrow {
-                transform: none !important;
-            }
-            .connect-card:hover .external {
-                transform: none !important;
-            }
-            .theme-toggle:hover svg {
-                transform: none !important;
-            }
-            .profile-wrapper:hover .profile-ring,
-            .profile-wrapper:hover .profile-ring-2 {
-                transform: none !important;
-            }
-            .profile-wrapper:hover .profile-image {
-                transform: none !important;
-            }
-        }
-
-        /* ===== Responsive ===== */
-
-        /* 768px tablet and below */
-        @media (max-width: 768px) {
-            body {
-                padding: 0 16px;
-            }
-            .container {
-                padding: 16px 0 16px;
-            }
-            .nav {
-                padding: 4px 0 14px;
-                margin-bottom: 16px;
-            }
-            .nav-links a {
-                font-size: 0.8rem;
-                padding: 4px 12px;
-            }
-            .section {
-                padding: 28px 0 6px;
-            }
-            .quick-info {
-                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-                gap: 8px 14px;
-            }
-            .quick-item {
-                padding: 8px 12px;
-            }
-            .connect-card {
-                padding: 14px 16px;
-                gap: 14px;
-            }
-            .connect-card .icon-wrap {
-                width: 38px;
-                height: 38px;
-                font-size: 1.05rem;
-            }
-            .btn {
-                padding: 10px 24px;
-                font-size: 0.9rem;
-            }
-            .btn-message {
-                padding: 12px 32px;
-            }
-            .footer {
-                margin-top: 20px;
-                padding: 18px 0 6px;
-            }
-        }
-
-        /* 430px mobile */
-        @media (max-width: 430px) {
-            body {
-                padding: 0 12px;
-            }
-            .container {
-                padding: 12px 0 12px;
-            }
-            .nav {
-                flex-wrap: wrap;
-                gap: 6px;
-                padding: 2px 0 12px;
-            }
-            .nav-links {
-                gap: 4px;
-            }
-            .nav-links a {
-                font-size: 0.75rem;
-                padding: 4px 10px;
-            }
-            .theme-toggle {
-                width: 34px;
-                height: 34px;
-                font-size: 0.9rem;
-            }
-            .theme-toggle svg {
-                width: 17px;
-                height: 17px;
-            }
-            .profile-wrapper {
-                width: clamp(100px, 26vw, 130px);
-                height: clamp(100px, 26vw, 130px);
-                margin-bottom: 16px;
-            }
-            .hero {
-                padding: 4px 0 12px;
-            }
-            .hero-tagline {
-                font-size: 0.9rem;
-                margin: 2px auto 16px;
-            }
-            .hero-actions {
-                gap: 10px;
-            }
-            .btn {
-                padding: 10px 20px;
-                font-size: 0.85rem;
-                gap: 6px;
-            }
-            .section {
-                padding: 20px 0 4px;
-            }
-            .section-title {
-                font-size: 0.65rem;
-                margin-bottom: 12px;
-            }
-            .quick-info {
-                grid-template-columns: 1fr 1fr;
-                gap: 6px;
-            }
-            .quick-item {
-                padding: 6px 10px;
-                gap: 8px;
-            }
-            .quick-icon {
-                width: 26px;
-                height: 26px;
-                font-size: 0.7rem;
-            }
-            .quick-label {
-                font-size: 0.6rem;
-            }
-            .quick-value {
-                font-size: 0.8rem;
-            }
-            .about-text {
-                font-size: 0.95rem;
-                line-height: 1.7;
-            }
-            .edu-title {
-                font-size: 1.05rem;
-            }
-            .edu-subjects {
-                font-size: 0.85rem;
-                gap: 2px 10px;
-            }
-            .connect-grid {
-                gap: 10px;
-            }
-            .connect-card {
-                padding: 12px 14px;
-                gap: 12px;
-            }
-            .connect-card .icon-wrap {
-                width: 34px;
-                height: 34px;
-                font-size: 0.95rem;
-            }
-            .connect-card .name {
-                font-size: 0.92rem;
-            }
-            .connect-card .desc {
-                font-size: 0.78rem;
-            }
-            .btn-message {
-                padding: 10px 28px;
-                font-size: 0.92rem;
-            }
-            .btn-share {
-                padding: 10px 22px;
-                font-size: 0.85rem;
-            }
-            .footer {
-                margin-top: 16px;
-                padding: 14px 0 4px;
-            }
-            .footer-socials a {
-                width: 32px;
-                height: 32px;
-                font-size: 0.9rem;
-            }
-        }
-
-        /* 375px and below */
-        @media (max-width: 375px) {
-            body {
-                padding: 0 10px;
-            }
-            .quick-info {
-                grid-template-columns: 1fr 1fr;
-                gap: 5px;
-            }
-            .quick-item {
-                padding: 5px 8px;
-                gap: 6px;
-            }
-            .quick-icon {
-                width: 22px;
-                height: 22px;
-                font-size: 0.6rem;
-            }
-            .quick-value {
-                font-size: 0.75rem;
-            }
-            .quick-label {
-                font-size: 0.55rem;
-            }
-            .connect-card {
-                padding: 10px 12px;
-                gap: 10px;
-            }
-            .connect-card .icon-wrap {
-                width: 30px;
-                height: 30px;
-                font-size: 0.85rem;
-            }
-            .connect-card .name {
-                font-size: 0.85rem;
-            }
-            .connect-card .desc {
-                font-size: 0.72rem;
-            }
-            .hero-actions {
-                gap: 8px;
-            }
-            .btn {
-                padding: 8px 16px;
-                font-size: 0.8rem;
-                gap: 5px;
-            }
-            .btn-message {
-                padding: 10px 24px;
-                font-size: 0.85rem;
-            }
-            .profile-wrapper {
-                width: clamp(90px, 24vw, 110px);
-                height: clamp(90px, 24vw, 110px);
-            }
-        }
-
-        /* 320px */
-        @media (max-width: 320px) {
-            body {
-                padding: 0 6px;
-            }
-            .container {
-                padding: 8px 0 8px;
-            }
-            .nav {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 6px;
-                padding: 2px 0 10px;
-            }
-            .nav-links {
-                justify-content: center;
-                flex-wrap: wrap;
-            }
-            .nav-links a {
-                font-size: 0.7rem;
-                padding: 3px 8px;
-            }
-            .theme-toggle {
-                width: 30px;
-                height: 30px;
-                font-size: 0.8rem;
-                margin-left: 2px;
-            }
-            .theme-toggle svg {
-                width: 15px;
-                height: 15px;
-            }
-            .profile-wrapper {
-                width: 88px;
-                height: 88px;
-                margin-bottom: 12px;
-            }
-            .hero-name {
-                font-size: 1.6rem;
-            }
-            .hero-subtitle {
-                font-size: 0.85rem;
-            }
-            .hero-tagline {
-                font-size: 0.8rem;
-                margin: 2px auto 12px;
-            }
-            .hero-actions {
-                gap: 6px;
-                flex-direction: column;
-                align-items: center;
-                width: 100%;
-            }
-            .hero-actions .btn {
-                width: 100%;
-                justify-content: center;
-                padding: 10px 16px;
-                font-size: 0.8rem;
-            }
-            .quick-info {
-                grid-template-columns: 1fr 1fr;
-                gap: 4px;
-            }
-            .quick-item {
-                padding: 4px 6px;
-                gap: 4px;
-                border-radius: 8px;
-            }
-            .quick-icon {
-                width: 20px;
-                height: 20px;
-                font-size: 0.5rem;
-            }
-            .quick-label {
-                font-size: 0.5rem;
-            }
-            .quick-value {
-                font-size: 0.7rem;
-            }
-            .section {
-                padding: 16px 0 2px;
-            }
-            .about-text {
-                font-size: 0.85rem;
-                line-height: 1.6;
-            }
-            .edu-title {
-                font-size: 0.95rem;
-            }
-            .edu-meta {
-                font-size: 0.8rem;
-            }
-            .edu-subjects {
-                font-size: 0.75rem;
-                gap: 2px 6px;
-            }
-            .connect-grid {
-                gap: 8px;
-            }
-            .connect-card {
-                padding: 8px 10px;
-                gap: 8px;
-                border-radius: 10px;
-            }
-            .connect-card .icon-wrap {
-                width: 26px;
-                height: 26px;
-                font-size: 0.75rem;
-                border-radius: 8px;
-            }
-            .connect-card .name {
-                font-size: 0.78rem;
-            }
-            .connect-card .desc {
-                font-size: 0.68rem;
-            }
-            .connect-card .external {
-                font-size: 0.75rem;
-            }
-            .btn-message {
-                padding: 8px 20px;
-                font-size: 0.8rem;
-                width: 100%;
-                justify-content: center;
-            }
-            .btn-share {
-                padding: 8px 18px;
-                font-size: 0.78rem;
-                width: 100%;
-                justify-content: center;
-            }
-            .share-block {
-                flex-direction: column;
-                align-items: stretch;
-                width: 100%;
-            }
-            .share-feedback {
-                text-align: center;
-                font-size: 0.8rem;
-            }
-            .footer {
-                margin-top: 12px;
-                padding: 10px 0 2px;
-            }
-            .footer-name {
-                font-size: 0.9rem;
-            }
-            .footer-tagline {
-                font-size: 0.75rem;
-            }
-            .footer-socials a {
-                width: 28px;
-                height: 28px;
-                font-size: 0.8rem;
-            }
-            .footer-copy {
-                font-size: 0.65rem;
-            }
-            .contact-block p {
-                font-size: 0.9rem;
-            }
-        }
-
-        /* 1024px+ large screens */
-        @media (min-width: 1024px) {
-            .container {
-                padding: 40px 0 30px;
-            }
-            .nav {
-                padding: 8px 0 24px;
-                margin-bottom: 32px;
-            }
-            .hero {
-                padding: 20px 0 30px;
-            }
-            .section {
-                padding: 44px 0 14px;
-            }
-            .profile-wrapper {
-                width: 180px;
-                height: 180px;
-                margin-bottom: 28px;
-            }
-            .quick-info {
-                gap: 14px 24px;
-            }
-            .connect-grid {
-                gap: 14px;
-            }
-            .connect-card {
-                padding: 20px 24px;
-                gap: 20px;
-            }
-            .connect-card .icon-wrap {
-                width: 50px;
-                height: 50px;
-                font-size: 1.4rem;
-            }
-        }
-
-        /* 1440px+ */
-        @media (min-width: 1440px) {
-            .container {
-                max-width: 760px;
-            }
-            .profile-wrapper {
-                width: 200px;
-                height: 200px;
-            }
-        }
-
-        /* ===== Utility ===== */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            border: 0;
-        }
-
-        /* smooth theme transition for everything */
-        body,
-        .nav,
-        .nav-brand,
-        .nav-links a,
-        .theme-toggle,
-        .profile-image,
-        .profile-image-placeholder,
-        .profile-ring,
-        .profile-ring-2,
-        .quick-item,
-        .quick-icon,
-        .connect-card,
-        .connect-card .icon-wrap,
-        .btn,
-        .btn-secondary,
-        .btn-primary,
-        .btn-share,
-        .footer,
-        .footer-socials a,
-        .section,
-        .edu-subjects,
-        .about-text,
-        .hero-tagline,
-        .hero-subtitle,
-        .hero-name,
-        .share-feedback,
-        .contact-block p,
-        .quick-text,
-        .quick-label,
-        .quick-value,
-        .footer-name,
-        .footer-tagline,
-        .footer-copy,
-        .nav-links a,
-        .theme-toggle svg,
-        .connect-card .external,
-        .connect-card .desc,
-        .connect-card .name,
-        .edu-title,
-        .edu-meta,
-        .section-title,
-        .btn .arrow,
-        .profile-wrapper,
-        .profile-ring,
-        .profile-ring-2 {
-            transition: background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition), opacity var(--transition), fill var(--transition);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Samiul Alam | Personal Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#050816;
+  --card:rgba(15,23,42,.65);
+  --line:rgba(255,255,255,.09);
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --blue:#60a5fa;
+  --purple:#a78bfa;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:"Inter",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+/* Animated background */
+
+body::before,
+body::after{
+  content:"";
+  position:fixed;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  filter:blur(130px);
+  opacity:.16;
+  z-index:-2;
+  pointer-events:none;
+}
+
+body::before{
+  background:#2563eb;
+  top:-170px;
+  left:-140px;
+}
+
+body::after{
+  background:#9333ea;
+  right:-160px;
+  bottom:-170px;
+}
+
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  opacity:.35;
+  pointer-events:none;
+}
+
+.dot{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  animation:float 7s infinite ease-in-out;
+}
+
+@keyframes float{
+  50%{
+    transform:translateY(-25px);
+    opacity:.25;
+  }
+}
+
+/* Navbar */
+
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  background:rgba(5,8,22,.68);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:17px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-weight:800;
+  font-size:21px;
+  letter-spacing:-1px;
+}
+
+.logo span{
+  color:var(--blue);
+}
+
+.nav-links{
+  display:flex;
+  gap:23px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.nav-links a{
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:white;
+}
+
+/* Hero */
+
+.hero{
+  min-height:100vh;
+  max-width:1100px;
+  margin:auto;
+  padding:150px 24px 90px;
+  display:flex;
+  align-items:center;
+}
+
+.hero-content{
+  max-width:820px;
+}
+
+.badge{
+  display:inline-flex;
+  padding:8px 13px;
+  border-radius:50px;
+  background:rgba(96,165,250,.09);
+  border:1px solid rgba(96,165,250,.25);
+  color:#93c5fd;
+  font-size:12px;
+  margin-bottom:25px;
+}
+
+h1{
+  font-size:clamp(50px,9vw,96px);
+  line-height:.98;
+  letter-spacing:-6px;
+  margin-bottom:25px;
+}
+
+.gradient{
+  background:linear-gradient(
+    90deg,
+    #60a5fa,
+    #a78bfa,
+    #f472b6
+  );
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  max-width:680px;
+  color:var(--muted);
+  font-size:18px;
+  line-height:1.85;
+}
+
+#typing{
+  color:#60a5fa;
+  font-weight:600;
+}
+
+.buttons{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:32px;
+}
+
+.btn{
+  display:inline-block;
+  padding:13px 19px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.primary{
+  background:white;
+  color:#050816;
+}
+
+.secondary{
+  border:1px solid #334155;
+  background:rgba(255,255,255,.02);
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+}
+
+.primary:hover{
+  box-shadow:0 12px 35px rgba(255,255,255,.13);
+}
+
+/* Sections */
+
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:100px 24px;
+}
+
+.label{
+  color:var(--blue);
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+.title{
+  font-size:40px;
+  letter-spacing:-1.5px;
+  margin-bottom:32px;
+}
+
+/* Glass cards */
+
+.glass{
+  background:var(--card);
+  border:1px solid var(--line);
+  backdrop-filter:blur(16px);
+  border-radius:24px;
+  padding:30px;
+  transition:.35s;
+}
+
+.glass:hover{
+  transform:translateY(-5px);
+  border-color:rgba(96,165,250,.3);
+}
+
+.about{
+  color:var(--muted);
+  line-height:1.9;
+  font-size:16px;
+}
+
+/* Skills */
+
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:11px;
+}
+
+.skill{
+  padding:11px 15px;
+  border-radius:12px;
+  background:#0d1728;
+  border:1px solid #26364d;
+  color:#cbd5e1;
+  font-size:13px;
+  transition:.3s;
+}
+
+.skill:hover{
+  border-color:var(--blue);
+  color:white;
+  transform:translateY(-3px);
+}
+
+/* Education */
+
+.timeline{
+  border-left:2px solid #1e3a5f;
+  padding-left:30px;
+}
+
+.item{
+  position:relative;
+  margin-bottom:35px;
+}
+
+.item:last-child{
+  margin-bottom:0;
+}
+
+.item::before{
+  content:"";
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--blue);
+  left:-36px;
+  top:8px;
+  box-shadow:0 0 18px #60a5fa;
+}
+
+.item h3{
+  font-size:19px;
+  margin-bottom:5px;
+}
+
+.item p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* Projects */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.project-num{
+  color:var(--blue);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:14px;
+}
+
+.project h3{
+  font-size:21px;
+  margin-bottom:9px;
+}
+
+.project p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* Contact */
+
+.contact{
+  text-align:center;
+  padding:70px 25px;
+}
+
+.contact h2{
+  font-size:clamp(38px,7vw,60px);
+  line-height:1.05;
+  margin-bottom:15px;
+}
+
+.contact p{
+  color:var(--muted);
+  margin-bottom:28px;
+}
+
+.socials{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:25px;
+}
+
+.social{
+  padding:10px 15px;
+  border:1px solid #334155;
+  border-radius:10px;
+  color:#cbd5e1;
+  font-size:13px;
+  transition:.3s;
+}
+
+.social:hover{
+  border-color:var(--blue);
+  color:white;
+}
+
+/* Back to top */
+
+.top{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:#111c2e;
+  border:1px solid #334155;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+}
+
+.top.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* Footer */
+
+footer{
+  text-align:center;
+  padding:35px 20px;
+  color:#64748b;
+  font-size:12px;
+  border-top:1px solid var(--line);
+}
+
+/* Mobile */
+
+@media(max-width:700px){
+
+  .nav-links{
+    display:none;
+  }
+
+  .hero{
+    padding-top:130px;
+  }
+
+  h1{
+    letter-spacing:-4px;
+  }
+
+  .hero p{
+    font-size:16px;
+  }
+
+  section{
+    padding:75px 20px;
+  }
+
+  .title{
+    font-size:32px;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
 </head>
+
 <body>
 
-    <div class="container">
+<!-- Background particles -->
+<div id="particles"></div>
 
-        <!-- ===== Navigation ===== -->
-        <nav class="nav" role="navigation" aria-label="Main navigation">
-            <a href="#" class="nav-brand" aria-label="Home">
-                Samiul<span>.</span>
-            </a>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#connect">Links</a>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                </button>
-            </div>
-        </nav>
 
-        <!-- ===== Hero ===== -->
-        <header class="hero" id="home">
+<!-- NAVBAR -->
 
-            <div class="profile-wrapper reveal">
-                <div class="profile-ring"></div>
-                <div class="profile-ring-2"></div>
-                <!-- Replace src with your actual profile image URL -->
-                <img
-                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23eff6ff'/%3E%3Ctext x='100' y='108' font-family='Inter, sans-serif' font-size='72' font-weight='500' fill='%232563eb' text-anchor='middle' dominant-baseline='middle'%3ESA%3C/text%3E%3C/svg%3E"
-                alt="Profile photo of Samiul Alam"
-                class="profile-image"
-                id="profileImg"
-                />
-            </div>
+<nav>
+  <div class="nav-inner">
 
-            <h1 class="hero-name reveal">Samiul Alam</h1>
+    <div class="logo">
+      Samiul<span>.</span>
+    </div>
 
-            <p class="hero-subtitle reveal">Class 12 · Arts · WBCHSE</p>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
 
-            <p class="hero-tagline reveal">
-                “Just a student, learning, exploring and figuring things out.”
-            </p>
+  </div>
+</nav>
 
-            <div class="hero-actions reveal">
-                <a href="#connect" class="btn btn-primary">
-                    Connect With Me
-                    <span class="arrow" aria-hidden="true">→</span>
-                </a>
-                <a href="#about" class="btn btn-secondary">
-                    About Me
-                    <span class="arrow" aria-hidden="true">→</span>
-                </a>
-            </div>
-        </header>
 
-        <!-- ===== Quick Info ===== -->
-        <section class="section" aria-label="Quick information">
-            <h2 class="section-title">Quick Info</h2>
-            <div class="quick-info">
-                <div class="quick-item">
-                    <span class="quick-icon" aria-hidden="true">🎓</span>
-                    <div class="quick-text">
-                        <span class="quick-label">Education</span>
-                        <span class="quick-value">Higher Secondary</span>
-                    </div>
-                </div>
-                <div class="quick-item">
-                    <span class="quick-icon" aria-hidden="true">📚</span>
-                    <div class="quick-text">
-                        <span class="quick-label">Stream</span>
-                        <span class="quick-value">Arts</span>
-                    </div>
-                </div>
-                <div class="quick-item">
-                    <span class="quick-icon" aria-hidden="true">📋</span>
-                    <div class="quick-text">
-                        <span class="quick-label">Board</span>
-                        <span class="quick-value">WBCHSE</span>
-                    </div>
-                </div>
-                <div class="quick-item">
-                    <span class="quick-icon" aria-hidden="true">✨</span>
-                    <div class="quick-text">
-                        <span class="quick-label">Current Focus</span>
-                        <span class="quick-value">Studies &amp; Learning</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+<!-- HERO -->
 
-        <!-- ===== About ===== -->
-        <section class="section" id="about" aria-label="About me">
-            <h2 class="section-title">A Little About Me</h2>
-            <div class="about-text reveal">
-                <p>
-                    I’m <strong>Samiul Alam</strong>, currently studying in Class 12 under WBCHSE in the Arts stream.
-                    I enjoy learning new things, exploring ideas and discovering what I want to do next.
-                    This little website is simply a place where you can find a few things about me and connect with me.
-                </p>
-            </div>
-        </section>
+<header class="hero">
 
-        <!-- ===== Education ===== -->
-        <section class="section" aria-label="Education">
-            <h2 class="section-title">Currently</h2>
-            <div class="edu-block">
-                <div class="edu-title">Higher Secondary — Arts</div>
-                <div class="edu-meta">WBCHSE · Class 12</div>
-                <div class="edu-subjects">
-                    <span>Bengali</span>
-                    <span class="dot">·</span>
-                    <span>English</span>
-                    <span class="dot">·</span>
-                    <span>History</span>
-                    <span class="dot">·</span>
-                    <span>Philosophy</span>
-                    <span class="dot">·</span>
-                    <span>Political Science</span>
-                    <span class="dot">·</span>
-                    <span>Sanskrit</span>
-                </div>
-            </div>
-        </section>
+  <div class="hero-content">
 
-        <!-- ===== Connect ===== -->
-        <section class="section" id="connect" aria-label="Connect with me">
-            <h2 class="section-title">Find Me Here</h2>
-            <div class="connect-grid">
+    <div class="badge">
+      ✦ WELCOME TO MY DIGITAL SPACE
+    </div>
 
-                <!-- Instagram -->
-                <a href="#" class="connect-card" target="_blank" rel="noopener noreferrer" id="instagramLink">
-                    <span class="icon-wrap" aria-hidden="true">📸</span>
-                    <span class="info">
-                        <span class="name">Instagram</span>
-                        <span class="desc">Follow me there</span>
-                    </span>
-                    <span class="external" aria-hidden="true">↗</span>
-                </a>
+    <h1>
+      I'm <span class="gradient">Samiul Alam.</span>
+    </h1>
 
-                <!-- GitHub -->
-                <a href="#" class="connect-card" target="_blank" rel="noopener noreferrer" id="githubLink">
-                    <span class="icon-wrap" aria-hidden="true">🐙</span>
-                    <span class="info">
-                        <span class="name">GitHub</span>
-                        <span class="desc">Things I build &amp; explore</span>
-                    </span>
-                    <span class="external" aria-hidden="true">↗</span>
-                </a>
+    <p>
 
-                <!-- Email -->
-                <a href="mailto:your.email@example.com" class="connect-card" id="emailLink">
-                    <span class="icon-wrap" aria-hidden="true">✉️</span>
-                    <span class="info">
-                        <span class="name">Email</span>
-                        <span class="desc">Send me a message</span>
-                    </span>
-                    <span class="external" aria-hidden="true">↗</span>
-                </a>
+      Student, creator and curious mind exploring technology,
+      creativity and the web.
 
-            </div>
-        </section>
+      <br><br>
 
-        <!-- ===== Contact ===== -->
-        <section class="section" aria-label="Contact">
-            <h2 class="section-title">Want to talk?</h2>
-            <div class="contact-block">
-                <p>Feel free to reach out.</p>
-                <a href="mailto:your.email@example.com" class="btn btn-primary btn-message">
-                    Message Me
-                    <span class="arrow" aria-hidden="true">→</span>
-                </a>
-            </div>
-        </section>
+      <strong id="typing"></strong>
 
-        <!-- ===== Share ===== -->
-        <section class="section" aria-label="Share this profile">
-            <h2 class="section-title">Share My Profile</h2>
-            <div class="share-block">
-                <button class="btn btn-secondary btn-share" id="shareBtn">
-                    <span aria-hidden="true">🔗</span>
-                    Share Profile
-                </button>
-                <span class="share-feedback" id="shareFeedback" role="status">Link copied!</span>
-            </div>
-        </section>
+    </p>
 
-        <!-- ===== Footer ===== -->
-        <footer class="footer">
-            <div class="footer-name">Samiul Alam</div>
-            <div class="footer-tagline">Just a small corner of the internet.</div>
-            <div class="footer-socials">
-                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" id="footerInstagram">📸</a>
-                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub" id="footerGitHub">🐙</a>
-                <a href="mailto:your.email@example.com" aria-label="Email" id="footerEmail">✉️</a>
-            </div>
-            <div class="footer-copy">&copy; 2026 Samiul Alam</div>
-        </footer>
+    <div class="buttons">
+
+      <a href="#about" class="btn primary">
+        Explore My World →
+      </a>
+
+      <a href="#contact" class="btn secondary">
+        Let's Connect
+      </a>
 
     </div>
 
-    <script>
-        (function() {
-            'use strict';
+  </div>
 
-            // =============================================
-            // 1. THEME TOGGLE
-            // =============================================
-            const themeToggle = document.getElementById('themeToggle');
-            const html = document.documentElement;
-            let currentTheme = localStorage.getItem('theme') || 'light';
+</header>
 
-            function applyTheme(theme) {
-                html.setAttribute('data-theme', theme);
-                currentTheme = theme;
-                localStorage.setItem('theme', theme);
-                // update toggle icon
-                const svg = themeToggle.querySelector('svg');
-                if (theme === 'dark') {
-                    svg.innerHTML =
-                        '<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />';
-                } else {
-                    svg.innerHTML =
-                        '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />';
-                }
-            }
 
-            // Check system preference if no stored theme
-            if (!localStorage.getItem('theme')) {
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                applyTheme(prefersDark ? 'dark' : 'light');
-            } else {
-                applyTheme(currentTheme);
-            }
+<!-- ABOUT -->
 
-            themeToggle.addEventListener('click', function() {
-                const next = currentTheme === 'light' ? 'dark' : 'light';
-                applyTheme(next);
-            });
+<section id="about">
 
-            // =============================================
-            // 2. SCROLL REVEAL (Intersection Observer)
-            // =============================================
-            const revealElements = document.querySelectorAll('.reveal');
+  <div class="label">
+    01 · About
+  </div>
 
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver(function(entries) {
-                    entries.forEach(function(entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                        }
-                    });
-                }, {
-                    threshold: 0.12,
-                    rootMargin: '0px 0px -20px 0px'
-                });
+  <h2 class="title">
+    A little about me.
+  </h2>
 
-                revealElements.forEach(function(el) {
-                    observer.observe(el);
-                });
+  <div class="glass">
 
-                // Also reveal any that are already visible
-                setTimeout(function() {
-                    revealElements.forEach(function(el) {
-                        const rect = el.getBoundingClientRect();
-                        if (rect.top < window.innerHeight * 0.85) {
-                            el.classList.add('visible');
-                        }
-                    });
-                }, 100);
-            } else {
-                // Fallback: show all
-                revealElements.forEach(function(el) {
-                    el.classList.add('visible');
-                });
-            }
+    <p class="about">
 
-            // =============================================
-            // 3. SHARE / COPY
-            // =============================================
-            const shareBtn = document.getElementById('shareBtn');
-            const shareFeedback = document.getElementById('shareFeedback');
-            let feedbackTimeout = null;
+      I'm Samiul Alam, a Class 12 Arts student interested in
+      technology, creativity and digital projects.
 
-            function showFeedback(message) {
-                shareFeedback.textContent = message || 'Link copied!';
-                shareFeedback.classList.add('show');
-                if (feedbackTimeout) clearTimeout(feedbackTimeout);
-                feedbackTimeout = setTimeout(function() {
-                    shareFeedback.classList.remove('show');
-                }, 2800);
-            }
+      I'm currently exploring web development and learning how
+      ideas can be turned into real things on the internet.
 
-            shareBtn.addEventListener('click', async function() {
-                const url = window.location.href;
+      This website is my small digital identity —
+      and it's only the beginning.
 
-                // Try Web Share API first
-                if (navigator.share) {
-                    try {
-                        await navigator.share({
-                            title: 'Samiul Alam · Personal Profile',
-                            text: 'Check out Samiul Alam\'s personal profile!',
-                            url: url,
-                        });
-                        // Some browsers show their own feedback, but we'll show ours too
-                        showFeedback('Shared!');
-                        return;
-                    } catch (err) {
-                        // User cancelled or share failed — fallback to copy
-                        if (err.name !== 'AbortError') {
-                            console.warn('Share failed, falling back to copy.', err);
-                        } else {
-                            // User cancelled, don't show feedback
-                            return;
-                        }
-                    }
-                }
+    </p>
 
-                // Fallback: copy to clipboard
-                try {
-                    await navigator.clipboard.writeText(url);
-                    showFeedback('Link copied!');
-                } catch (err) {
-                    // Fallback for older browsers
-                    try {
-                        const textarea = document.createElement('textarea');
-                        textarea.value = url;
-                        textarea.style.position = 'fixed';
-                        textarea.style.opacity = '0';
-                        textarea.style.pointerEvents = 'none';
-                        document.body.appendChild(textarea);
-                        textarea.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(textarea);
-                        showFeedback('Link copied!');
-                    } catch (e) {
-                        showFeedback('Could not copy link');
-                        console.warn('Copy fallback failed', e);
-                    }
-                }
-            });
+  </div>
 
-            // =============================================
-            // 4. SMOOTH SCROLL for nav links
-            // =============================================
-            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-                anchor.addEventListener('click', function(e) {
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    const targetEl = document.querySelector(targetId);
-                    if (targetEl) {
-                        e.preventDefault();
-                        const offset = 20;
-                        const top = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
-                        window.scrollTo({ top: top, behavior: 'smooth' });
-                        // Update URL without jumping
-                        history.pushState(null, '', targetId);
-                    }
-                });
-            });
+</section>
 
-            // =============================================
-            // 5. PLACEHOLDER LINK MANAGEMENT
-            //    Easy to replace: just change the href values
-            // =============================================
 
-            // --- Set your real links here ---
-            const LINKS = {
-                instagram: 'https://instagram.com/yourusername',
-                github: 'https://github.com/yourusername',
-                email: 'mailto:your.email@example.com',
-            };
+<!-- SKILLS -->
 
-            // Update all Instagram links
-            document.querySelectorAll('#instagramLink, #footerInstagram').forEach(function(el) {
-                el.setAttribute('href', LINKS.instagram);
-            });
+<section id="skills">
 
-            // Update all GitHub links
-            document.querySelectorAll('#githubLink, #footerGitHub').forEach(function(el) {
-                el.setAttribute('href', LINKS.github);
-            });
+  <div class="label">
+    02 · Skills
+  </div>
 
-            // Update all Email links
-            document.querySelectorAll('#emailLink, #footerEmail, .btn-message').forEach(function(el) {
-                el.setAttribute('href', LINKS.email);
-            });
+  <h2 class="title">
+    Things I'm learning.
+  </h2>
 
-            // Also update the "Message Me" button if it uses a different selector
-            document.querySelector('.btn-message')?.setAttribute('href', LINKS.email);
+  <div class="skills">
 
-            // =============================================
-            // 6. KEYBOARD ACCESSIBILITY
-            // =============================================
-            // Connect cards should be keyboard accessible (already <a> tags)
-            // Theme toggle is a button
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Web Design</div>
+    <div class="skill">Canva</div>
+    <div class="skill">Creative Design</div>
+    <div class="skill">Technology</div>
+    <div class="skill">Problem Solving</div>
 
-            // =============================================
-            // 7. REDUCED MOTION PREFERENCE — already handled via CSS
-            // =============================================
+  </div>
 
-            // =============================================
-            // 8. CONSOLE WELCOME (nice touch)
-            // =============================================
-            console.log('%c✨ Samiul Alam · Personal Profile ✨', 'font-size:18px; font-weight:600; color:#2563eb;');
-            console.log('%cJust a small corner of the internet.', 'font-size:14px; color:#475569;');
+</section>
 
-        })();
-    </script>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+  <div class="label">
+    03 · Education
+  </div>
+
+  <h2 class="title">
+    My journey.
+  </h2>
+
+  <div class="glass timeline">
+
+    <div class="item">
+
+      <h3>
+        Higher Secondary · Class 12
+      </h3>
+
+      <p>
+        Arts stream · WBCHSE
+      </p>
+
+    </div>
+
+
+    <div class="item">
+
+      <h3>
+        Subjects
+      </h3>
+
+      <p>
+        Bengali · English · History · Philosophy ·
+        Political Science · Sanskrit
+      </p>
+
+    </div>
+
+
+    <div class="item">
+
+      <h3>
+        Currently Learning
+      </h3>
+
+      <p>
+        Web development, technology and new digital skills.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+  <div class="label">
+    04 · Projects
+  </div>
+
+  <h2 class="title">
+    What I'm building.
+  </h2>
+
+  <div class="grid">
+
+
+    <div class="glass project">
+
+      <div class="project-num">
+        PROJECT 01
+      </div>
+
+      <h3>
+        Personal Website
+      </h3>
+
+      <p>
+        A personal digital space designed and hosted
+        using HTML, CSS and GitHub Pages.
+      </p>
+
+    </div>
+
+
+    <div class="glass project">
+
+      <div class="project-num">
+        PROJECT 02
+      </div>
+
+      <h3>
+        More Coming Soon
+      </h3>
+
+      <p>
+        New experiments, creative projects and ideas
+        will be added here.
+      </p>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <div class="glass contact">
+
+    <div class="label">
+      05 · Contact
+    </div>
+
+    <h2>
+      Let's connect.
+    </h2>
+
+    <p>
+      Want to say hello? Find me through the links below.
+    </p>
+
+    <!-- নিজের email এখানে বসাবি -->
+
+    <a
+      href="mailto:your@email.com"
+      class="btn primary">
+
+      Send Me An Email →
+
+    </a>
+
+
+    <div class="socials">
+
+      <!-- নিজের links এখানে বসাবি -->
+
+      <a
+        class="social"
+        href="#"
+        target="_blank">
+        Instagram
+      </a>
+
+      <a
+        class="social"
+        href="#"
+        target="_blank">
+        GitHub
+      </a>
+
+      <a
+        class="social"
+        href="#"
+        target="_blank">
+        Facebook
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  © 2026 Samiul Alam · Built with curiosity & code.
+
+</footer>
+
+
+<!-- BACK TO TOP -->
+
+<a href="#" class="top" id="top">
+  ↑
+</a>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* Typing Animation */
+
+const words = [
+  "Learning. Creating. Growing.",
+  "Exploring the digital world.",
+  "Building my own path."
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+const typing = document.getElementById("typing");
+
+function typeEffect(){
+
+  const currentWord = words[wordIndex];
+
+  if(!deleting){
+
+    typing.textContent =
+      currentWord.slice(0, charIndex + 1);
+
+    charIndex++;
+
+    if(charIndex === currentWord.length){
+
+      deleting = true;
+
+      setTimeout(typeEffect, 1400);
+
+      return;
+    }
+
+  }else{
+
+    typing.textContent =
+      currentWord.slice(0, charIndex - 1);
+
+    charIndex--;
+
+    if(charIndex === 0){
+
+      deleting = false;
+
+      wordIndex =
+        (wordIndex + 1) % words.length;
+    }
+
+  }
+
+  setTimeout(
+    typeEffect,
+    deleting ? 45 : 75
+  );
+}
+
+typeEffect();
+
+
+/* Floating particles */
+
+const particles =
+  document.getElementById("particles");
+
+for(let i = 0; i < 55; i++){
+
+  const dot =
+    document.createElement("div");
+
+  dot.className = "dot";
+
+  dot.style.left =
+    Math.random() * 100 + "%";
+
+  dot.style.top =
+    Math.random() * 100 + "%";
+
+  dot.style.animationDelay =
+    Math.random() * 6 + "s";
+
+  particles.appendChild(dot);
+}
+
+
+/* Back To Top */
+
+const topButton =
+  document.getElementById("top");
+
+window.addEventListener("scroll", () => {
+
+  if(window.scrollY > 500){
+
+    topButton.classList.add("show");
+
+  }else{
+
+    topButton.classList.remove("show");
+
+  }
+
+});
+
+</script>
 
 </body>
 </html>
