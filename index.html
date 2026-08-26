@@ -2,14 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Customer Care Of Samiul</title>
-    <!-- Font Awesome Icons -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Samiul Alam · Customer Care</title>
+    <!-- Font Awesome 6 (icons/logos) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <!-- Google Font: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <!-- Google Font: Inter + Orbitron for accent -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>
-        /* ── Reset & Base ── */
+        /* ───────────────────────────────────────────────
+               RESET & BASE
+            ─────────────────────────────────────────────── */
         *,
         *::before,
         *::after {
@@ -23,14 +25,20 @@
             --primary-light: #a29bfe;
             --primary-dark: #4a3cb5;
             --secondary: #00CEC9;
-            --bg: #f0f2f5;
-            --card-bg: #ffffff;
-            --text: #1e1e2f;
-            --text-muted: #6b7280;
-            --shadow: 0 20px 60px rgba(108, 92, 231, 0.15);
-            --radius: 24px;
-            --radius-sm: 14px;
-            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --accent: #FD79A8;
+            --gold: #FDCB6E;
+            --bg: #0b0a14;
+            --bg-gradient-start: #0f0c1f;
+            --bg-gradient-end: #1a1530;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.06);
+            --text: #f0ecff;
+            --text-muted: #a8a0c8;
+            --shadow: 0 25px 80px rgba(108, 92, 231, 0.25);
+            --radius: 28px;
+            --radius-sm: 16px;
+            --transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --glow: 0 0 40px rgba(108, 92, 231, 0.15);
         }
 
         body {
@@ -40,52 +48,139 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            background-image: radial-gradient(circle at 20% 30%, rgba(108, 92, 231, 0.06) 0%, transparent 60%),
-                radial-gradient(circle at 80% 70%, rgba(0, 206, 201, 0.06) 0%, transparent 60%);
+            padding: 16px;
+            background: radial-gradient(ellipse at 20% 30%, rgba(108, 92, 231, 0.10) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 70%, rgba(0, 206, 201, 0.07) 0%, transparent 60%),
+                var(--bg);
+            position: relative;
+            overflow-x: hidden;
         }
 
-        /* ── Main Container ── */
+        /* floating orbs */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.2;
+            z-index: 0;
+            animation: orbFloat 20s ease-in-out infinite alternate;
+        }
+        body::before {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: -100px;
+            left: -100px;
+        }
+        body::after {
+            width: 500px;
+            height: 500px;
+            background: var(--secondary);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: 8s;
+        }
+
+        @keyframes orbFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(80px, 60px) scale(1.2);
+            }
+        }
+
+        /* ───────────────────────────────────────────────
+               MAIN CONTAINER — GLASSMORPH
+            ─────────────────────────────────────────────── */
         .chat-container {
             width: 100%;
-            max-width: 480px;
-            height: 700px;
-            max-height: 95vh;
+            max-width: 520px;
+            height: 780px;
+            max-height: 96vh;
             background: var(--card-bg);
+            backdrop-filter: blur(24px) saturate(1.4);
+            -webkit-backdrop-filter: blur(24px) saturate(1.4);
             border-radius: var(--radius);
-            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow), var(--glow);
             display: flex;
             flex-direction: column;
             overflow: hidden;
             position: relative;
-            transition: transform 0.3s ease;
+            z-index: 1;
+            transition: transform 0.3s ease, box-shadow 0.4s ease;
         }
 
-        /* ── Header ── */
+        .chat-container:hover {
+            box-shadow: var(--shadow), 0 0 60px rgba(108, 92, 231, 0.20);
+        }
+
+        /* ───────────────────────────────────────────────
+               HEADER — with name "Samiul Alam"
+            ─────────────────────────────────────────────── */
         .chat-header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            padding: 20px 24px;
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.25), rgba(74, 60, 181, 0.35));
+            padding: 18px 22px 16px;
             display: flex;
             align-items: center;
             gap: 14px;
             flex-shrink: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(8px);
             position: relative;
             z-index: 2;
         }
 
         .chat-header .avatar {
-            width: 48px;
-            height: 48px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
+            font-size: 24px;
             color: #fff;
             flex-shrink: 0;
-            backdrop-filter: blur(4px);
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(108, 92, 231, 0.3);
+            animation: avatarGlow 3s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        @keyframes avatarGlow {
+            0% {
+                box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(108, 92, 231, 0.3);
+            }
+            100% {
+                box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.3), 0 8px 40px rgba(108, 92, 231, 0.5);
+            }
+        }
+
+        .chat-header .avatar .status-ring {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 16px;
+            height: 16px;
+            background: #2ecc71;
+            border-radius: 50%;
+            border: 2px solid #0b0a14;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(0.85);
+                opacity: 0.6;
+            }
         }
 
         .chat-header .header-info {
@@ -93,128 +188,159 @@
             color: #fff;
         }
 
-        .chat-header .header-info h2 {
-            font-size: 18px;
+        .chat-header .header-info .name-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .chat-header .header-info .name-title h2 {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            background: linear-gradient(135deg, #fff, var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chat-header .header-info .name-title .badge {
+            font-size: 9px;
             font-weight: 600;
-            letter-spacing: -0.3px;
-            line-height: 1.2;
+            background: rgba(0, 206, 201, 0.2);
+            color: var(--secondary);
+            padding: 2px 10px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 206, 201, 0.15);
+            letter-spacing: 0.3px;
+            -webkit-text-fill-color: var(--secondary);
+            text-transform: uppercase;
         }
 
         .chat-header .header-info p {
-            font-size: 13px;
-            opacity: 0.85;
+            font-size: 12px;
+            opacity: 0.7;
             display: flex;
             align-items: center;
             gap: 6px;
             margin-top: 2px;
+            color: var(--text-muted);
         }
 
         .chat-header .header-info p .status-dot {
             display: inline-block;
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background: #2ecc71;
             animation: pulse-dot 2s infinite;
         }
 
-        @keyframes pulse-dot {
-            0%,
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-            50% {
-                opacity: 0.5;
-                transform: scale(0.85);
-            }
-        }
-
         .chat-header .header-actions {
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
 
         .chat-header .header-actions button {
-            background: rgba(255, 255, 255, 0.15);
-            border: none;
-            color: #fff;
-            width: 36px;
-            height: 36px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.7);
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-            font-size: 16px;
+            font-size: 15px;
             cursor: pointer;
             transition: var(--transition);
             display: flex;
             align-items: center;
             justify-content: center;
+            backdrop-filter: blur(4px);
         }
 
         .chat-header .header-actions button:hover {
-            background: rgba(255, 255, 255, 0.25);
-            transform: scale(1.05);
+            background: rgba(108, 92, 231, 0.3);
+            color: #fff;
+            transform: scale(1.08) rotate(6deg);
+            border-color: var(--primary-light);
         }
 
-        /* ── Messages Area ── */
+        .chat-header .header-actions button:active {
+            transform: scale(0.92);
+        }
+
+        /* ───────────────────────────────────────────────
+               MESSAGES AREA
+            ─────────────────────────────────────────────── */
         .messages-area {
             flex: 1;
-            padding: 20px 20px 8px;
+            padding: 18px 18px 6px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 10px;
             scroll-behavior: smooth;
-            background: #f8f9fe;
+            background: transparent;
         }
 
         .messages-area::-webkit-scrollbar {
             width: 4px;
         }
-
         .messages-area::-webkit-scrollbar-track {
             background: transparent;
         }
-
         .messages-area::-webkit-scrollbar-thumb {
             background: var(--primary-light);
             border-radius: 10px;
         }
 
-        /* ── Message Bubbles ── */
+        /* ───────────────────────────────────────────────
+               MESSAGE BUBBLES — with icons
+            ─────────────────────────────────────────────── */
         .message {
-            max-width: 88%;
-            padding: 12px 18px;
+            max-width: 90%;
+            padding: 12px 18px 10px;
             border-radius: var(--radius-sm);
             font-size: 14.5px;
-            line-height: 1.6;
-            animation: messageIn 0.35s ease forwards;
+            line-height: 1.65;
+            animation: messageSlide 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
             opacity: 0;
-            transform: translateY(12px);
+            transform: translateY(18px) scale(0.96);
             word-wrap: break-word;
             position: relative;
+            backdrop-filter: blur(4px);
         }
 
-        @keyframes messageIn {
+        @keyframes messageSlide {
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0) scale(1);
             }
         }
 
         .message.bot {
             align-self: flex-start;
-            background: #fff;
+            background: rgba(255, 255, 255, 0.06);
             color: var(--text);
             border-bottom-left-radius: 4px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(108, 92, 231, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(8px);
+        }
+
+        .message.bot .msg-icon {
+            display: inline-block;
+            margin-right: 8px;
+            color: var(--primary-light);
+            font-size: 16px;
+            vertical-align: middle;
         }
 
         .message.bot .message-time {
             color: var(--text-muted);
             font-size: 10px;
             margin-top: 6px;
-            opacity: 0.7;
+            opacity: 0.6;
+            display: block;
         }
 
         .message.user {
@@ -222,32 +348,38 @@
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: #fff;
             border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.25);
+        }
+
+        .message.user .msg-icon {
+            display: inline-block;
+            margin-right: 6px;
+            font-size: 14px;
+            vertical-align: middle;
         }
 
         .message.user .message-time {
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.6);
             font-size: 10px;
             margin-top: 6px;
             text-align: right;
+            display: block;
         }
 
-        .message .bot-icon {
-            display: inline-block;
-            margin-right: 6px;
-        }
-
-        /* Typing indicator */
+        /* ───────────────────────────────────────────────
+               TYPING INDICATOR
+            ─────────────────────────────────────────────── */
         .typing-indicator {
             align-self: flex-start;
-            background: #fff;
+            background: rgba(255, 255, 255, 0.05);
             padding: 14px 20px;
             border-radius: var(--radius-sm);
             border-bottom-left-radius: 4px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(108, 92, 231, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.04);
             display: none;
-            gap: 4px;
-            animation: messageIn 0.3s ease forwards;
+            gap: 6px;
+            animation: messageSlide 0.3s ease forwards;
+            backdrop-filter: blur(8px);
         }
 
         .typing-indicator span {
@@ -258,7 +390,6 @@
             background: var(--primary-light);
             animation: typingBounce 1.4s infinite both;
         }
-
         .typing-indicator span:nth-child(2) {
             animation-delay: 0.2s;
         }
@@ -271,95 +402,125 @@
             60%,
             100% {
                 transform: translateY(0);
-                opacity: 0.4;
+                opacity: 0.3;
             }
             30% {
-                transform: translateY(-8px);
+                transform: translateY(-10px);
                 opacity: 1;
             }
         }
 
-        /* ── Quick Replies ── */
+        /* ───────────────────────────────────────────────
+               COMMAND SUGGESTIONS / QUICK CHIPS
+            ─────────────────────────────────────────────── */
         .quick-replies {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            padding: 4px 20px 12px;
+            padding: 6px 18px 14px;
             flex-shrink: 0;
-            background: #f8f9fe;
-            border-top: 1px solid rgba(108, 92, 231, 0.06);
-            transition: var(--transition);
+            background: transparent;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
         }
 
         .quick-replies .qr-btn {
-            background: #fff;
-            border: 1px solid rgba(108, 92, 231, 0.2);
-            color: var(--primary);
-            padding: 8px 18px;
-            border-radius: 30px;
-            font-size: 13px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 12.5px;
             font-weight: 500;
             cursor: pointer;
             transition: var(--transition);
             font-family: "Inter", sans-serif;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            box-shadow: 0 2px 6px rgba(108, 92, 231, 0.06);
-        }
-
-        .quick-replies .qr-btn:hover {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.2);
-        }
-
-        .quick-replies .qr-btn:active {
-            transform: scale(0.96);
+            gap: 7px;
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.2px;
         }
 
         .quick-replies .qr-btn i {
-            font-size: 12px;
+            font-size: 14px;
+            color: var(--primary-light);
+            transition: var(--transition);
         }
 
-        /* ── Input Area ── */
+        .quick-replies .qr-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 28px rgba(108, 92, 231, 0.25);
+        }
+
+        .quick-replies .qr-btn:hover i {
+            color: #fff;
+        }
+
+        .quick-replies .qr-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* ───────────────────────────────────────────────
+               INPUT AREA
+            ─────────────────────────────────────────────── */
         .input-area {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 20px 20px;
-            background: #f8f9fe;
+            padding: 10px 18px 18px;
+            background: transparent;
             flex-shrink: 0;
-            border-top: 1px solid rgba(108, 92, 231, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
         }
 
-        .input-area input {
+        .input-area .input-wrapper {
             flex: 1;
-            padding: 12px 18px;
-            border: 2px solid #e5e7eb;
-            border-radius: 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: var(--transition);
+            backdrop-filter: blur(4px);
+        }
+
+        .input-area .input-wrapper:focus-within {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.08);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .input-area .input-wrapper .input-icon {
+            padding: 0 0 0 16px;
+            color: var(--text-muted);
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        .input-area .input-wrapper input {
+            flex: 1;
+            padding: 13px 16px 13px 10px;
+            background: transparent;
+            border: none;
             font-size: 14px;
             font-family: "Inter", sans-serif;
             outline: none;
-            transition: var(--transition);
-            background: #fff;
             color: var(--text);
+            min-width: 0;
         }
 
-        .input-area input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
-        }
-
-        .input-area input::placeholder {
-            color: #a0aec0;
+        .input-area .input-wrapper input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.5;
         }
 
         .input-area .send-btn {
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             border: none;
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
@@ -371,55 +532,91 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            box-shadow: 0 4px 16px rgba(108, 92, 231, 0.25);
+            box-shadow: 0 4px 24px rgba(108, 92, 231, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .input-area .send-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .input-area .send-btn:hover::after {
+            opacity: 1;
         }
 
         .input-area .send-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 24px rgba(108, 92, 231, 0.35);
+            transform: scale(1.06) rotate(-4deg);
+            box-shadow: 0 6px 32px rgba(108, 92, 231, 0.45);
         }
 
         .input-area .send-btn:active {
-            transform: scale(0.92);
+            transform: scale(0.90);
         }
 
         .input-area .send-btn:disabled {
-            opacity: 0.5;
+            opacity: 0.4;
             cursor: not-allowed;
-            transform: none;
+            transform: none !important;
+            box-shadow: none !important;
         }
 
-        /* ── Footer ── */
+        /* ───────────────────────────────────────────────
+               FOOTER
+            ─────────────────────────────────────────────── */
         .chat-footer {
             text-align: center;
-            padding: 8px 20px 14px;
-            font-size: 11px;
+            padding: 6px 18px 14px;
+            font-size: 10.5px;
             color: var(--text-muted);
-            background: #f8f9fe;
-            border-top: 1px solid rgba(108, 92, 231, 0.04);
+            background: transparent;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
             flex-shrink: 0;
-            letter-spacing: 0.3px;
-            opacity: 0.7;
+            letter-spacing: 0.4px;
+            opacity: 0.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .chat-footer a {
-            color: var(--primary);
+            color: var(--primary-light);
             text-decoration: none;
             font-weight: 500;
+            transition: var(--transition);
         }
 
-        /* ── Scroll to bottom button ── */
+        .chat-footer a:hover {
+            color: #fff;
+            text-shadow: 0 0 20px rgba(108, 92, 231, 0.4);
+        }
+
+        .chat-footer .footer-icon {
+            opacity: 0.6;
+        }
+
+        /* ───────────────────────────────────────────────
+               SCROLL TO BOTTOM
+            ─────────────────────────────────────────────── */
         .scroll-bottom {
             position: absolute;
             bottom: 110px;
-            right: 20px;
-            background: #fff;
-            width: 38px;
-            height: 38px;
+            right: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            border: 1px solid rgba(108, 92, 231, 0.15);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-            color: var(--primary);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            color: var(--text-muted);
             font-size: 14px;
             cursor: pointer;
             transition: var(--transition);
@@ -427,143 +624,209 @@
             align-items: center;
             justify-content: center;
             z-index: 5;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
         }
 
         .scroll-bottom:hover {
             background: var(--primary);
             color: #fff;
-            transform: scale(1.05);
+            transform: scale(1.08) translateY(-2px);
+            border-color: var(--primary);
         }
 
         .scroll-bottom.visible {
             display: flex;
+            animation: fadeInUp 0.3s ease forwards;
         }
 
-        /* ── Responsive ── */
-        @media (max-width: 540px) {
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ───────────────────────────────────────────────
+               COMMAND PANEL (hidden by default, shown via button)
+            ─────────────────────────────────────────────── */
+        .command-panel-toggle {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: "Inter", sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+            margin-right: 4px;
+        }
+
+        .command-panel-toggle:hover {
+            background: rgba(108, 92, 231, 0.15);
+            color: #fff;
+            border-color: var(--primary-light);
+        }
+
+        .command-panel-toggle i {
+            font-size: 12px;
+        }
+
+        /* ───────────────────────────────────────────────
+               RESPONSIVE
+            ─────────────────────────────────────────────── */
+        @media (max-width: 600px) {
             body {
                 padding: 0;
             }
-
             .chat-container {
                 max-height: 100vh;
                 height: 100vh;
                 border-radius: 0;
                 box-shadow: none;
+                border: none;
+                backdrop-filter: blur(12px);
             }
-
             .chat-header {
-                padding: 16px 18px;
+                padding: 14px 16px 12px;
             }
-
+            .chat-header .header-info .name-title h2 {
+                font-size: 17px;
+            }
             .messages-area {
-                padding: 16px 14px 4px;
+                padding: 14px 14px 4px;
             }
-
             .input-area {
-                padding: 10px 14px 16px;
+                padding: 8px 14px 14px;
             }
-
             .quick-replies {
                 padding: 4px 14px 10px;
+                gap: 6px;
             }
-
             .quick-replies .qr-btn {
-                font-size: 12px;
-                padding: 6px 14px;
+                font-size: 11.5px;
+                padding: 6px 13px;
             }
-
             .message {
-                max-width: 92%;
-                font-size: 14px;
-                padding: 10px 14px;
+                max-width: 94%;
+                font-size: 13.5px;
+                padding: 10px 14px 8px;
             }
-
             .chat-footer {
+                font-size: 9.5px;
+                padding: 4px 14px 10px;
+            }
+            .scroll-bottom {
+                bottom: 100px;
+                right: 14px;
+                width: 36px;
+                height: 36px;
+                font-size: 13px;
+            }
+            .chat-header .avatar {
+                width: 44px;
+                height: 44px;
+                font-size: 20px;
+            }
+            .command-panel-toggle {
                 font-size: 10px;
-                padding: 6px 14px 12px;
+                padding: 4px 10px;
             }
         }
 
         @media (max-width: 400px) {
-            .chat-header .header-info h2 {
-                font-size: 16px;
+            .chat-header .header-info .name-title h2 {
+                font-size: 15px;
             }
-            .chat-header .header-info p {
-                font-size: 12px;
+            .chat-header .header-info .name-title .badge {
+                font-size: 7px;
+                padding: 1px 8px;
             }
-            .chat-header .avatar {
-                width: 40px;
-                height: 40px;
-                font-size: 18px;
-            }
-            .input-area input {
+            .chat-header .header-actions button {
+                width: 32px;
+                height: 32px;
                 font-size: 13px;
-                padding: 10px 14px;
             }
             .input-area .send-btn {
-                width: 42px;
-                height: 42px;
+                width: 44px;
+                height: 44px;
                 font-size: 16px;
+            }
+            .input-area .input-wrapper input {
+                font-size: 13px;
+                padding: 10px 12px 10px 6px;
+            }
+            .quick-replies .qr-btn {
+                font-size: 10.5px;
+                padding: 5px 10px;
+            }
+            .quick-replies .qr-btn i {
+                font-size: 12px;
             }
         }
 
-        /* ── Utilities ── */
+        /* ───────────────────────────────────────────────
+               UTILITIES
+            ─────────────────────────────────────────────── */
         .hidden {
             display: none !important;
         }
 
-        .fade-in {
-            animation: fadeIn 0.4s ease forwards;
+        .glow-text {
+            text-shadow: 0 0 30px rgba(108, 92, 231, 0.2);
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* smooth entry for messages */
+        .message-stagger {
+            animation: messageSlide 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
-        /* Message timestamp */
-        .msg-timestamp {
-            font-size: 10px;
-            opacity: 0.6;
-            margin-top: 4px;
-            display: block;
+        /* message icon wrapper */
+        .msg-icon {
+            display: inline-block;
+            margin-right: 6px;
         }
 
-        .message.user .msg-timestamp {
-            text-align: right;
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        .message.bot .msg-timestamp {
-            color: var(--text-muted);
+        /* highlight for commands */
+        .cmd-highlight {
+            color: var(--gold);
+            font-weight: 600;
         }
     </style>
 </head>
 <body>
 
-    <div class="chat-container">
+    <div class="chat-container" id="app">
 
         <!-- ─── HEADER ─── -->
         <header class="chat-header">
             <div class="avatar">
-                <i class="fas fa-headset"></i>
+                <i class="fas fa-robot"></i>
+                <span class="status-ring"></span>
             </div>
             <div class="header-info">
-                <h2>Samuu Customer Care</h2>
+                <div class="name-title">
+                    <h2>Samiul Alam</h2>
+                    <span class="badge"><i class="fas fa-star" style="margin-right:4px;"></i>Pro</span>
+                </div>
                 <p>
                     <span class="status-dot"></span>
-                    Online · Samu's replies in minutes
+                    Online · <i class="far fa-clock" style="margin:0 4px;"></i> 24/7
                 </p>
             </div>
             <div class="header-actions">
-                <button title="Refresh" id="refreshBtn">
+                <button id="cmdToggleBtn" title="Commands" aria-label="Commands">
+                    <i class="fas fa-terminal"></i>
+                </button>
+                <button id="refreshBtn" title="New conversation" aria-label="New conversation">
                     <i class="fas fa-rotate-right"></i>
                 </button>
             </div>
@@ -571,51 +834,53 @@
 
         <!-- ─── MESSAGES ─── -->
         <div class="messages-area" id="messagesArea">
-            <!-- Messages will be injected here -->
+            <!-- dynamic -->
         </div>
 
-        <!-- ─── TYPING INDICATOR ─── -->
+        <!-- ─── TYPING ─── -->
         <div class="typing-indicator" id="typingIndicator">
             <span></span><span></span><span></span>
         </div>
 
-        <!-- ─── QUICK REPLIES ─── -->
+        <!-- ─── QUICK REPLIES (chips) ─── -->
         <div class="quick-replies" id="quickReplies">
-            <button class="qr-btn" data-msg="I need help with my order">
-                <i class="fas fa-box"></i> Order
-            </button>
-            <button class="qr-btn" data-msg="I have a payment issue">
-                <i class="fas fa-credit-card"></i> Payment
-            </button>
-            <button class="qr-btn" data-msg="I want to return a product">
-                <i class="fas fa-undo"></i> Return
-            </button>
-            <button class="qr-btn" data-msg="I need technical support">
-                <i class="fas fa-laptop"></i> Tech Support
-            </button>
+            <button class="qr-btn" data-msg="help with order"><i class="fas fa-box"></i> Order</button>
+            <button class="qr-btn" data-msg="payment issue"><i class="fas fa-credit-card"></i> Payment</button>
+            <button class="qr-btn" data-msg="return product"><i class="fas fa-undo-alt"></i> Return</button>
+            <button class="qr-btn" data-msg="tech support"><i class="fas fa-laptop-code"></i> Tech</button>
+            <button class="qr-btn" data-msg="shipping status"><i class="fas fa-truck"></i> Shipping</button>
+            <button class="qr-btn" data-msg="discount coupon"><i class="fas fa-tags"></i> Coupon</button>
         </div>
 
         <!-- ─── INPUT ─── -->
         <div class="input-area">
-            <input
-            type="text"
-            id="chatInput"
-            placeholder="Type your message..."
-            autocomplete="off"
-            />
-            <button class="send-btn" id="sendBtn" aria-label="Send message">
+            <button class="command-panel-toggle" id="cmdToggleBtn2" title="Commands">
+                <i class="fas fa-code"></i> <span style="display:none;">Commands</span>
+            </button>
+            <div class="input-wrapper">
+                <span class="input-icon"><i class="fas fa-pen-fancy"></i></span>
+                <input
+                type="text"
+                id="chatInput"
+                placeholder="Type a message or /command ..."
+                autocomplete="off"
+                />
+            </div>
+            <button class="send-btn" id="sendBtn" aria-label="Send">
                 <i class="fas fa-paper-plane"></i>
             </button>
         </div>
 
-        <!-- ─── SCROLL TO BOTTOM ─── -->
-        <button class="scroll-bottom" id="scrollBottomBtn" aria-label="Scroll to bottom">
+        <!-- ─── SCROLL BOTTOM ─── -->
+        <button class="scroll-bottom" id="scrollBottomBtn" aria-label="Scroll down">
             <i class="fas fa-chevron-down"></i>
         </button>
 
         <!-- ─── FOOTER ─── -->
         <div class="chat-footer">
-            💬 24/7 support · Powered by <a href="#">CareAssist</a>
+            <span class="footer-icon"><i class="fas fa-shield-alt"></i></span>
+            <span>© Samiul Alam · <a href="#">CareAssist v3</a></span>
+            <span class="footer-icon"><i class="fas fa-bolt"></i></span>
         </div>
     </div>
 
@@ -631,48 +896,96 @@
             const quickReplies = document.getElementById('quickReplies');
             const scrollBottomBtn = document.getElementById('scrollBottomBtn');
             const refreshBtn = document.getElementById('refreshBtn');
+            const cmdToggleBtn = document.getElementById('cmdToggleBtn');
+            const cmdToggleBtn2 = document.getElementById('cmdToggleBtn2');
 
             // ── State ──
             let isProcessing = false;
             let conversationCount = 0;
 
-            // ── Knowledge Base ──
-            const responses = [{
-                keywords: ['hello', 'hi', 'hey', 'greetings', 'good morning', 'good afternoon'],
-                reply: "👋 Hello there! Welcome to Customer Care. How may I assist you today? I'm here to help with orders, payments, returns, or any other questions you might have!"
+            // ── Rich Knowledge Base with categories & icons ──
+            const knowledge = [{
+                keywords: ['hello', 'hi', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening'],
+                icon: 'fa-hand-peace',
+                reply: `Hello there! 👋 I'm <strong>Samiul Alam</strong>, your personal Care Assistant. I'm here to help with orders, payments, returns, tech issues, and more. What can I do for you today?`
             }, {
-                keywords: ['order', 'orders', 'purchase', 'buy', 'bought'],
-                reply: "📦 I'd be happy to help with your order! Could you please share your order number? I can check the status, tracking info, or help with any changes. Just let me know what you need!"
+                keywords: ['order', 'orders', 'purchase', 'buy', 'bought', 'purchased'],
+                icon: 'fa-box',
+                reply: `📦 <strong>Order assistance</strong> — I'd be happy to help! Please share your order number (e.g., #SA-12345). I can check status, tracking, modify items, or cancel if needed. Just let me know what you need!`
             }, {
-                keywords: ['payment', 'pay', 'card', 'credit', 'debit', 'billing', 'charged'],
-                reply: "💳 I understand you have a payment concern. For security, please check your bank statement first. If you see a charge you don't recognize or need a refund, I'll guide you through the process. What's the issue specifically?"
+                keywords: ['payment', 'pay', 'card', 'credit', 'debit', 'billing', 'charged', 'invoice'],
+                icon: 'fa-credit-card',
+                reply: `💳 <strong>Payment support</strong> — For your security, check your bank statement first. If you see an unknown charge, need a refund, or have billing questions, I'll guide you step by step. What's the issue?`
             }, {
-                keywords: ['return', 'refund', 'exchange', 'returning', 'send back'],
-                reply: "🔄 Returns & exchanges are simple! You have 30 days from delivery to initiate a return. I'll need your order number and the reason for return. Once approved, we'll send you a prepaid shipping label. Ready to proceed?"
+                keywords: ['return', 'refund', 'exchange', 'returning', 'send back', 'replacement'],
+                icon: 'fa-undo-alt',
+                reply: `🔄 <strong>Returns & exchanges</strong> — You have <strong>30 days</strong> from delivery. I'll need your order number and reason. Once approved, we'll email a prepaid shipping label. Ready to start?`
             }, {
-                keywords: ['tech', 'technical', 'support', 'website', 'app', 'login', 'password', 'error',
-                    'bug'
+                keywords: ['tech', 'technical', 'support', 'website', 'app', 'login', 'password', 'error', 'bug',
+                    'crash', 'loading'
                 ],
-                reply: "🖥️ Technical support is my specialty! Tell me what's happening — are you having trouble logging in, seeing an error, or something else? I'll walk you through the steps to resolve it."
+                icon: 'fa-laptop-code',
+                reply: `🖥️ <strong>Technical support</strong> — Tell me what's happening. Login trouble? App crash? Error message? I'll walk you through fixes. For urgent issues, I can escalate to our senior tech team.`
             }, {
-                keywords: ['shipping', 'delivery', 'track', 'tracking', 'arrive', 'when'],
-                reply: "🚚 I'll check your shipping status right away! Please provide your order number. Standard delivery takes 3-5 business days, and express is 1-2 days. I'll give you the real-time tracking link too."
+                keywords: ['shipping', 'delivery', 'track', 'tracking', 'arrive', 'when', 'ship', 'courier'],
+                icon: 'fa-truck',
+                reply: `🚚 <strong>Shipping & tracking</strong> — Standard delivery is 3-5 business days, Express is 1-2 days. Provide your order number and I'll give you the real-time tracking link and estimated arrival.`
             }, {
-                keywords: ['thanks', 'thank', 'appreciate', 'grateful', 'helpful'],
-                reply: "🌟 You're most welcome! I'm glad I could help. If you need anything else, just type or tap a quick reply. Have a wonderful day!"
+                keywords: ['discount', 'offer', 'promo', 'coupon', 'deal', 'sale', 'voucher'],
+                icon: 'fa-tags',
+                reply: `🏷️ <strong>Discounts & offers</strong> — Use code <strong>WELCOME10</strong> for 10% off your first order! Also, subscribe to our newsletter for exclusive deals. Want me to check for active promos on your items?`
             }, {
-                keywords: ['bye', 'goodbye', 'see you', 'later', 'peace'],
-                reply: "👋 Goodbye! Thanks for reaching out. If you ever need help again, I'm just a message away. Take care!"
+                keywords: ['cancel', 'cancellation', 'change', 'modify', 'update', 'edit'],
+                icon: 'fa-pen',
+                reply: `✏️ <strong>Order changes</strong> — I can help cancel or modify your order if it hasn't shipped yet. Please share your order number and what you'd like to change. I'll process it right away.`
             }, {
-                keywords: ['agent', 'human', 'real person', 'speak to', 'manager'],
-                reply: "👤 I understand you'd like to speak with a human agent. I'll escalate your request immediately. A support representative will reach out to you via email within 2 hours. In the meantime, is there anything else I can help with?"
+                keywords: ['feedback', 'complaint', 'issue', 'problem', 'bad', 'disappointed', 'suggestion'],
+                icon: 'fa-comment-dots',
+                reply: `📝 <strong>Feedback & concerns</strong> — I'm truly sorry if you've had a bad experience. Please tell me what happened. I'll make sure your feedback reaches our team and we'll work to make it right.`
             }, {
-                keywords: ['discount', 'offer', 'promo', 'coupon', 'deal'],
-                reply: "🏷️ Great question! We currently have a 10% off promotion for new customers using code <strong>WELCOME10</strong> at checkout. Plus, sign up for our newsletter to get exclusive deals sent straight to your inbox!"
+                keywords: ['agent', 'human', 'real person', 'speak to', 'manager', 'escalate'],
+                icon: 'fa-user-tie',
+                reply: `👤 <strong>Escalate to human</strong> — I understand. I'll connect you with a senior support agent. They'll email you within 2 hours. In the meantime, is there anything I can clarify?`
+            }, {
+                keywords: ['thanks', 'thank', 'appreciate', 'grateful', 'helpful', 'great', 'awesome'],
+                icon: 'fa-heart',
+                reply: `🌟 You're very welcome! I'm glad I could help. If you need anything else, just type or tap a quick topic. Have a fantastic day! — <strong>Samiul</strong>`
+            }, {
+                keywords: ['bye', 'goodbye', 'see you', 'later', 'peace', 'cya'],
+                icon: 'fa-wave-square',
+                reply: `👋 Goodbye! Thanks for chatting. I'm here 24/7 if you need me. Take care and stay awesome! — <strong>Samiul Alam</strong>`
+            }, {
+                keywords: ['help', 'support', 'assist', 'guide', 'tutorial'],
+                icon: 'fa-life-ring',
+                reply: `🆘 <strong>Help & support</strong> — I'm your assistant! You can ask about: orders, payments, returns, shipping, tech issues, discounts, cancellations, or feedback. Just type your question or use the quick topics below!`
+            }, {
+                keywords: ['product', 'item', 'stock', 'availability', 'size', 'color', 'specs'],
+                icon: 'fa-cube',
+                reply: `📦 <strong>Product info</strong> — I can check stock, sizes, colors, specs, and more. Tell me the product name or SKU and I'll look it up for you.`
+            }, {
+                keywords: ['warranty', 'guarantee', 'repair', 'broken', 'damaged'],
+                icon: 'fa-shield',
+                reply: `🛡️ <strong>Warranty & repairs</strong> — All products come with a 1-year warranty. If you have a damaged or defective item, share your order number and photos if possible. I'll start the claim process.`
             }];
 
             const fallbackReply =
-                "🤔 Hmm, I'm not quite sure about that. Could you rephrase or choose one of the quick topics above? I'm here to help with orders, payments, returns, shipping, tech support, and more!";
+                `🤔 Hmm, I'm not quite sure about that. Could you rephrase or pick one of the quick topics above? I'm here for: orders, payments, returns, shipping, tech support, discounts, and more! — <strong>Samiul</strong>`;
+
+            // ── Command system ──
+            const commands = {
+                '/help': '📋 <strong>Available commands:</strong><br> /help - show this<br> /order - order help<br> /payment - payment help<br> /return - return help<br> /tech - tech support<br> /shipping - shipping info<br> /discount - coupons & deals<br> /cancel - cancel/modify order<br> /feedback - leave feedback<br> /agent - speak to human<br> /clear - clear chat<br> /about - about me',
+                '/order': '📦 I can help with your order! Please share your order number.',
+                '/payment': '💳 Payment support — tell me what happened and I\'ll guide you.',
+                '/return': '🔄 Returns — I\'ll need your order number and reason.',
+                '/tech': '🖥️ Tech support — describe the issue and I\'ll help troubleshoot.',
+                '/shipping': '🚚 Shipping — provide your order number for tracking.',
+                '/discount': '🏷️ Use WELCOME10 for 10% off! Also check your email for exclusive offers.',
+                '/cancel': '✏️ I can help cancel/modify. Share your order number and changes.',
+                '/feedback': '📝 I\'d love your feedback! Tell me what\'s on your mind.',
+                '/agent': '👤 I\'ll escalate to a human agent. They\'ll email you within 2 hours.',
+                '/clear': '🧹 Chat cleared! Starting fresh.',
+                '/about': '👨‍💻 <strong>Samiul Alam</strong> — Your personal Care Assistant. Built with ❤️ to help you 24/7. Ask me anything!'
+            };
 
             // ── Helpers ──
             function getTimestamp() {
@@ -686,7 +999,7 @@
                         top: messagesArea.scrollHeight,
                         behavior: smooth ? 'smooth' : 'auto',
                     });
-                }, 50);
+                }, 60);
             }
 
             function toggleScrollButton() {
@@ -695,17 +1008,23 @@
             }
 
             // ── Render message ──
-            function addMessage(text, sender = 'bot') {
+            function addMessage(text, sender = 'bot', icon = null) {
                 const div = document.createElement('div');
                 div.className = `message ${sender}`;
 
                 const content = document.createElement('div');
-                content.innerHTML = text;
+                if (icon && sender === 'bot') {
+                    content.innerHTML = `<span class="msg-icon"><i class="fas ${icon}"></i></span> ${text}`;
+                } else if (icon && sender === 'user') {
+                    content.innerHTML = `<span class="msg-icon"><i class="fas ${icon}"></i></span> ${text}`;
+                } else {
+                    content.innerHTML = text;
+                }
                 div.appendChild(content);
 
                 const time = document.createElement('span');
-                time.className = 'msg-timestamp';
-                time.textContent = getTimestamp();
+                time.className = 'message-time';
+                time.innerHTML = `<i class="far fa-clock" style="margin-right:4px;"></i> ${getTimestamp()}`;
                 div.appendChild(time);
 
                 messagesArea.appendChild(div);
@@ -726,18 +1045,45 @@
             // ── Find best reply ──
             function getBotReply(userMsg) {
                 const lower = userMsg.toLowerCase().trim();
-                for (const item of responses) {
+
+                // Check for command
+                if (lower.startsWith('/')) {
+                    const cmd = lower.split(' ')[0];
+                    if (commands[cmd]) {
+                        return commands[cmd];
+                    }
+                    return `❓ Unknown command. Type <strong>/help</strong> to see all commands.`;
+                }
+
+                // Check knowledge base
+                for (const item of knowledge) {
                     for (const kw of item.keywords) {
                         if (lower.includes(kw)) {
                             return item.reply;
                         }
                     }
                 }
-                // Check for question marks — offer fallback with a question
+
+                // Check if it's a question
                 if (lower.includes('?')) {
-                    return "❓ That's a great question! I want to make sure I give you the right answer. Could you tell me more about what you need? Or pick one of the quick topics above!";
+                    return `❓ Good question! Let me think... Could you give me more details? Or try one of the quick topics above. I'm here to help! — <strong>Samiul</strong>`;
                 }
+
                 return fallbackReply;
+            }
+
+            // ── Get icon for user message ──
+            function getIconForMessage(text) {
+                const lower = text.toLowerCase();
+                for (const item of knowledge) {
+                    for (const kw of item.keywords) {
+                        if (lower.includes(kw)) {
+                            return item.icon || 'fa-comment';
+                        }
+                    }
+                }
+                if (lower.startsWith('/')) return 'fa-terminal';
+                return 'fa-user';
             }
 
             // ── Process user message ──
@@ -746,27 +1092,44 @@
                 if (!text || text.trim() === '') return;
 
                 const trimmed = text.trim();
-
-                // Don't allow empty
                 if (trimmed.length === 0) return;
 
-                // Add user message
-                addMessage(trimmed, 'user');
+                // Handle /clear command instantly
+                if (trimmed.toLowerCase() === '/clear') {
+                    resetConversation();
+                    addMessage('🧹 Chat cleared! How can I help you?', 'bot', 'fa-broom');
+                    return;
+                }
+
+                // Add user message with appropriate icon
+                const userIcon = getIconForMessage(trimmed);
+                addMessage(trimmed, 'user', userIcon);
+
                 chatInput.value = '';
                 chatInput.disabled = true;
                 sendBtn.disabled = true;
                 isProcessing = true;
 
-                // Show typing
                 showTyping();
 
-                // Simulate thinking delay
-                const delay = 600 + Math.random() * 900;
+                const delay = 500 + Math.random() * 800;
                 setTimeout(() => {
                     hideTyping();
 
                     const reply = getBotReply(trimmed);
-                    addMessage(reply, 'bot');
+                    // Find icon for bot reply
+                    let botIcon = 'fa-robot';
+                    for (const item of knowledge) {
+                        for (const kw of item.keywords) {
+                            if (trimmed.toLowerCase().includes(kw)) {
+                                botIcon = item.icon || 'fa-robot';
+                                break;
+                            }
+                        }
+                    }
+                    if (trimmed.toLowerCase().startsWith('/')) botIcon = 'fa-terminal';
+
+                    addMessage(reply, 'bot', botIcon);
 
                     isProcessing = false;
                     chatInput.disabled = false;
@@ -795,19 +1158,14 @@
             // ── Reset conversation ──
             function resetConversation() {
                 if (isProcessing) return;
-
-                // Clear messages except first bot message
                 while (messagesArea.firstChild) {
                     messagesArea.removeChild(messagesArea.firstChild);
                 }
-
-                // Reset conversation count
                 conversationCount = 0;
 
-                // Add welcome message
                 const welcome =
-                    "👋 Hi there! I'm your Customer Care assistant. How can I help you today? You can type a message or tap one of the quick topics below.";
-                addMessage(welcome, 'bot');
+                    `👋 <strong>Welcome!</strong> I'm <strong>Samiul Alam</strong>, your personal Care Assistant. <br> How can I help you today? Type a message, use <strong>/help</strong> for commands, or tap a quick topic below.`;
+                addMessage(welcome, 'bot', 'fa-hand-peace');
 
                 chatInput.value = '';
                 chatInput.disabled = false;
@@ -816,12 +1174,23 @@
                 toggleScrollButton();
             }
 
-            // ── Initialize ──
+            // ── Show command help in chat ──
+            function showCommandHelp() {
+                const helpText =
+                    `📋 <strong>Available commands</strong> (type in chat):<br><br>` +
+                    Object.entries(commands).map(([cmd, desc]) =>
+                        `<span style="color:var(--gold);font-weight:600;">${cmd}</span> — ${desc.split('—')[0].trim()}`
+                    ).join('<br>') +
+                    `<br><br>💡 <em>Just type the command and press send!</em>`;
+                addMessage(helpText, 'bot', 'fa-terminal');
+            }
+
+            // ── Init ──
             function init() {
-                // Welcome message
+                // Welcome
                 const welcome =
-                    "👋 Hi there! I'm your Customer Care assistant. How can I help you today? You can type a message or tap one of the quick topics below.";
-                addMessage(welcome, 'bot');
+                    `👋 <strong>Welcome!</strong> I'm <strong>Samiul Alam</strong>, your personal Care Assistant. <br> How can I help you today? Type a message, use <strong>/help</strong> for commands, or tap a quick topic below.`;
+                addMessage(welcome, 'bot', 'fa-hand-peace');
 
                 // Event listeners
                 sendBtn.addEventListener('click', handleSend);
@@ -852,21 +1221,31 @@
                     }
                 });
 
-                // Focus input on load
+                // Command toggle buttons
+                const showCmd = () => {
+                    showCommandHelp();
+                    chatInput.focus();
+                };
+                cmdToggleBtn.addEventListener('click', showCmd);
+                cmdToggleBtn2.addEventListener('click', showCmd);
+
+                // Focus input
                 chatInput.focus();
 
-                // Handle window resize for scroll button
+                // Resize handler
                 window.addEventListener('resize', toggleScrollButton);
 
-                // Click on container to focus input
+                // Click container to focus input
                 document.querySelector('.chat-container').addEventListener('click', (e) => {
-                    if (e.target.closest('.input-area') || e.target.closest('.quick-replies') || e.target
-                        .closest('.chat-header')) return;
+                    if (e.target.closest('.input-area') || e.target.closest('.quick-replies') ||
+                        e.target.closest('.chat-header')) return;
                     chatInput.focus();
                 });
+
+                // Auto-scroll on load
+                setTimeout(scrollToBottom, 200);
             }
 
-            // ── Run ──
             document.addEventListener('DOMContentLoaded', init);
 
         })();
