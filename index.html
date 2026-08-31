@@ -1,1242 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>PulseEdit — Pro Presets & Templates</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet"/>
-    <!-- Font Awesome 6 (Free) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseEdit · Pro Presets</title>
+    <!-- Font Awesome (minimal) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* ——— Reset & Base ——— */
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-primary: #0b0d11;
-            --bg-secondary: #11141c;
-            --bg-card: #161a24;
-            --bg-card-hover: #1e2433;
-            --border-color: #2a3142;
-            --text-primary: #f0f2f8;
-            --text-secondary: #a8b2d1;
-            --text-muted: #6b7a9f;
-            --accent-1: #7c5cfc;
-            --accent-2: #5c8cfc;
-            --accent-3: #38d9c0;
-            --gradient-main: linear-gradient(135deg, #7c5cfc, #5c8cfc, #38d9c0);
-            --gradient-glow: radial-gradient(circle at 30% 30%, rgba(124, 92, 252, 0.15), transparent 60%);
-            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
-            --radius: 16px;
-            --radius-sm: 10px;
-            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: "Inter", sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-        ul {
-            list-style: none;
-        }
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* ——— Scrollbar ——— */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-primary);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--accent-1);
-            border-radius: 10px;
-        }
-
-        /* ——— Glow orb (background) ——— */
-        .orb {
-            position: fixed;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            background: var(--gradient-glow);
-            filter: blur(120px);
-            opacity: 0.3;
-            pointer-events: none;
-            z-index: 0;
-            top: -200px;
-            right: -200px;
-        }
-        .orb-2 {
-            left: -300px;
-            bottom: -200px;
-            top: auto;
-            right: auto;
-            width: 500px;
-            height: 500px;
-            opacity: 0.2;
-            background: radial-gradient(circle, rgba(56, 217, 192, 0.12), transparent 60%);
-        }
-
-        /* ——— Header ——— */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 14px 0;
-            background: rgba(11, 13, 17, 0.7);
-            backdrop-filter: blur(16px) saturate(180%);
-            border-bottom: 1px solid rgba(42, 49, 66, 0.3);
-            transition: var(--transition);
-        }
-
-        header .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            font-size: 1.5rem;
-            letter-spacing: -0.5px;
-        }
-
-        .logo-icon {
-            width: 38px;
-            height: 38px;
-            background: var(--gradient-main);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            color: #fff;
-            box-shadow: 0 4px 16px rgba(124, 92, 252, 0.3);
-        }
-
-        .logo span {
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 32px;
-            font-weight: 500;
-            font-size: 0.95rem;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            transition: var(--transition);
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -4px;
-            width: 0;
-            height: 2px;
-            background: var(--gradient-main);
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-cta {
-            background: var(--gradient-main);
-            padding: 8px 22px;
-            border-radius: 50px;
-            font-weight: 600;
-            color: #fff !important;
-            box-shadow: 0 4px 20px rgba(124, 92, 252, 0.25);
-            transition: var(--transition);
-        }
-
-        .nav-cta::after {
-            display: none !important;
-        }
-
-        .nav-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(124, 92, 252, 0.4);
-            color: #fff !important;
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 4px;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 26px;
-            height: 2.5px;
-            background: var(--text-primary);
-            border-radius: 4px;
-            transition: var(--transition);
-        }
-
-        /* ——— Hero ——— */
-        .hero {
-            position: relative;
-            z-index: 1;
-            padding: 140px 0 80px;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-        }
-
-        .hero .container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .hero-content h1 {
-            font-size: 3.8rem;
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -1.5px;
-            margin-bottom: 20px;
-        }
-
-        .hero-content h1 .highlight {
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-content p {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            max-width: 520px;
-            margin-bottom: 36px;
-            line-height: 1.7;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--gradient-main);
-            padding: 14px 36px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            color: #fff;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: 0 4px 24px rgba(124, 92, 252, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 40px rgba(124, 92, 252, 0.4);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: transparent;
-            padding: 14px 36px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            color: var(--text-primary);
-            border: 1.5px solid var(--border-color);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--accent-1);
-            background: rgba(124, 92, 252, 0.08);
-            transform: translateY(-3px);
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 48px;
-            margin-top: 48px;
-            padding-top: 32px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .hero-stats .stat h3 {
-            font-size: 2rem;
-            font-weight: 700;
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-stats .stat p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        /* Hero visual (mockup) */
-        .hero-visual {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-visual .mockup-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            width: 100%;
-            max-width: 480px;
-        }
-
-        .mockup-card {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 20px 18px;
-            border: 1px solid var(--border-color);
-            transition: var(--transition);
-            cursor: default;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .mockup-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent-1);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .mockup-card .icon {
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            display: inline-block;
-        }
-
-        .mockup-card .label {
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 4px;
-        }
-
-        .mockup-card .desc {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        .mockup-card .badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(124, 92, 252, 0.2);
-            color: var(--accent-3);
-            font-size: 0.65rem;
-            font-weight: 600;
-            padding: 2px 12px;
-            border-radius: 50px;
-            border: 1px solid rgba(124, 92, 252, 0.2);
-        }
-
-        .mockup-card.accent {
-            background: linear-gradient(145deg, rgba(124, 92, 252, 0.08), rgba(56, 217, 192, 0.05));
-            border-color: rgba(124, 92, 252, 0.2);
-        }
-
-        .mockup-card .preview-bar {
-            display: flex;
-            gap: 4px;
-            margin-top: 12px;
-        }
-
-        .mockup-card .preview-bar span {
-            display: block;
-            height: 4px;
-            border-radius: 4px;
-            flex: 1;
-            background: var(--border-color);
-        }
-
-        .mockup-card .preview-bar span.fill {
-            background: var(--accent-1);
-        }
-        .mockup-card .preview-bar span.fill2 {
-            background: var(--accent-2);
-        }
-        .mockup-card .preview-bar span.fill3 {
-            background: var(--accent-3);
-        }
-
-        /* ——— Section titles ——— */
-        .section-title {
-            text-align: center;
-            margin-bottom: 56px;
-        }
-
-        .section-title h2 {
-            font-size: 2.6rem;
-            font-weight: 700;
-            letter-spacing: -1px;
-        }
-
-        .section-title h2 span {
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .section-title p {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            max-width: 560px;
-            margin: 12px auto 0;
-        }
-
-        /* ——— Features ——— */
-        .features {
-            position: relative;
-            z-index: 1;
-            padding: 80px 0;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-        }
-
-        .feature-card {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 32px 28px;
-            border: 1px solid var(--border-color);
-            transition: var(--transition);
-            text-align: center;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--accent-1);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-            background: var(--bg-card-hover);
-        }
-
-        .feature-card .icon-wrap {
-            width: 60px;
-            height: 60px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, rgba(124, 92, 252, 0.15), rgba(56, 217, 192, 0.08));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 18px;
-            font-size: 1.8rem;
-            color: var(--accent-3);
-        }
-
-        .feature-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 8px;
-        }
-
-        .feature-card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        /* ———— Presets / Templates ———— */
-        .presets {
-            position: relative;
-            z-index: 1;
-            padding: 80px 0;
-            background: var(--bg-secondary);
-        }
-
-        .preset-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 40px;
-        }
-
-        .preset-tabs button {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            padding: 10px 28px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .preset-tabs button:hover,
-        .preset-tabs button.active {
-            background: var(--gradient-main);
-            border-color: transparent;
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(124, 92, 252, 0.25);
-        }
-
-        .preset-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 24px;
-        }
-
-        .preset-item {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 24px;
-            border: 1px solid var(--border-color);
-            transition: var(--transition);
-            position: relative;
-        }
-
-        .preset-item:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent-1);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-            background: var(--bg-card-hover);
-        }
-
-        .preset-item .thumb {
-            width: 100%;
-            height: 140px;
-            border-radius: var(--radius-sm);
-            background: linear-gradient(145deg, var(--bg-primary), var(--bg-card));
-            border: 1px solid var(--border-color);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.8rem;
-            color: var(--accent-3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .preset-item .thumb .play-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: var(--transition);
-        }
-
-        .preset-item:hover .thumb .play-overlay {
-            opacity: 1;
-        }
-
-        .preset-item .thumb .play-overlay i {
-            font-size: 2.4rem;
-            color: #fff;
-            background: rgba(124, 92, 252, 0.6);
-            border-radius: 50%;
-            padding: 14px 18px;
-            backdrop-filter: blur(4px);
-        }
-
-        .preset-item .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 10px;
-        }
-
-        .preset-item .tags span {
-            background: rgba(124, 92, 252, 0.12);
-            color: var(--accent-3);
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 2px 12px;
-            border-radius: 50px;
-            border: 1px solid rgba(124, 92, 252, 0.1);
-        }
-
-        .preset-item h4 {
-            font-size: 1.05rem;
-            margin-bottom: 4px;
-        }
-
-        .preset-item .meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 14px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        .preset-item .meta .price {
-            font-weight: 700;
-            color: var(--text-primary);
-            font-size: 1rem;
-        }
-
-        .preset-item .meta .price span {
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .preset-item .download-btn {
-            background: var(--gradient-main);
-            border: none;
-            color: #fff;
-            padding: 6px 18px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .preset-item .download-btn:hover {
-            transform: scale(1.04);
-            box-shadow: 0 4px 20px rgba(124, 92, 252, 0.3);
-        }
-
-        /* ——— Testimonials ——— */
-        .testimonials {
-            position: relative;
-            z-index: 1;
-            padding: 80px 0;
-        }
-
-        .testimonial-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-        }
-
-        .testimonial-card {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 28px 24px;
-            border: 1px solid var(--border-color);
-            transition: var(--transition);
-        }
-
-        .testimonial-card:hover {
-            border-color: var(--accent-1);
-            transform: translateY(-4px);
-        }
-
-        .testimonial-card .stars {
-            color: #fbbf24;
-            margin-bottom: 12px;
-            font-size: 0.95rem;
-            letter-spacing: 2px;
-        }
-
-        .testimonial-card blockquote {
-            color: var(--text-secondary);
-            font-style: italic;
-            font-size: 0.95rem;
-            margin-bottom: 16px;
-            line-height: 1.6;
-        }
-
-        .testimonial-card .author {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .testimonial-card .author .avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--gradient-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
- g.
-        </p>
-
-      </div>
-
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#0b0d11;--bg2:#11141c;--card:#161a24;--border:#2a3142;--txt:#f0f2f8;--txt2:#a8b2d1;--muted:#6b7a9f;--a1:#7c5cfc;--a2:#5c8cfc;--a3:#38d9c0;--grad:linear-gradient(135deg,#7c5cfc,#5c8cfc,#38d9c0);--radius:14px}
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;overflow-x:hidden}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px}
+        /* header */
+        header{position:fixed;top:0;left:0;width:100%;z-index:999;padding:12px 0;background:rgba(11,13,17,0.7);backdrop-filter:blur(14px);border-bottom:1px solid rgba(42,49,66,0.3)}
+        .flex{display:flex;align-items:center;justify-content:space-between}
+        .logo{font-weight:700;font-size:1.4rem;gap:8px;display:flex;align-items:center}
+        .logo i{background:var(--grad);padding:8px;border-radius:10px;color:#fff;font-size:1.2rem}
+        .logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        nav{display:flex;gap:28px;font-weight:500;font-size:.9rem}
+        nav a{color:var(--txt2);transition:.2s;text-decoration:none}
+        nav a:hover{color:var(--txt)}
+        .nav-cta{background:var(--grad);color:#fff!important;padding:6px 20px;border-radius:50px;box-shadow:0 4px 20px rgba(124,92,252,0.25)}
+        .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,92,252,0.4)}
+        .hamburger{display:none;flex-direction:column;gap:5px;background:0;border:0;cursor:pointer}
+        .hamburger span{display:block;width:26px;height:2.5px;background:var(--txt);border-radius:4px;transition:.3s}
+        /* hero */
+        .hero{padding:130px 0 70px;min-height:100vh;display:flex;align-items:center}
+        .hero .container{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+        .hero h1{font-size:3.2rem;font-weight:800;line-height:1.1;letter-spacing:-1.5px}
+        .hero h1 .hl{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .hero p{font-size:1.1rem;color:var(--txt2);max-width:480px;margin:16px 0 28px}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 32px;border-radius:50px;font-weight:600;border:0;cursor:pointer;transition:.3s;text-decoration:none}
+        .btn-primary{background:var(--grad);color:#fff;box-shadow:0 4px 24px rgba(124,92,252,0.3)}
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(124,92,252,0.4)}
+        .btn-secondary{background:transparent;color:var(--txt);border:1.5px solid var(--border)}
+        .btn-secondary:hover{border-color:var(--a1);background:rgba(124,92,252,0.08);transform:translateY(-3px)}
+        .hero-stats{display:flex;gap:40px;margin-top:40px;padding-top:24px;border-top:1px solid var(--border)}
+        .hero-stats h3{font-size:1.8rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .hero-stats p{color:var(--muted);font-size:.85rem;font-weight:500}
+        /* mockup grid */
+        .mockup{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:440px;margin:0 auto}
+        .mockup-card{background:var(--card);padding:16px 14px;border-radius:var(--radius);border:1px solid var(--border);transition:.3s}
+        .mockup-card:hover{transform:translateY(-4px);border-color:var(--a1);box-shadow:0 12px 40px rgba(0,0,0,0.4)}
+        .mockup-card .icon{font-size:1.6rem;margin-bottom:6px}
+        .mockup-card .label{font-weight:600;font-size:.9rem}
+        .mockup-card .desc{font-size:.75rem;color:var(--muted)}
+        .mockup-card .badge{float:right;background:rgba(124,92,252,0.15);color:var(--a3);font-size:.6rem;font-weight:600;padding:0 10px;border-radius:50px;border:1px solid rgba(124,92,252,0.15)}
+        .mockup-card .bar{display:flex;gap:3px;margin-top:10px}
+        .mockup-card .bar span{height:4px;flex:1;background:var(--border);border-radius:4px}
+        .mockup-card .bar .f{background:var(--a1)}
+        .mockup-card .bar .s{background:var(--a2)}
+        .mockup-card .bar .t{background:var(--a3)}
+        .mockup-card.accent{background:linear-gradient(145deg,rgba(124,92,252,0.06),rgba(56,217,192,0.03));border-color:rgba(124,92,252,0.2)}
+        /* sections */
+        section{padding:70px 0}
+        .section-title{text-align:center;margin-bottom:44px}
+        .section-title h2{font-size:2.4rem;font-weight:700}
+        .section-title h2 span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .section-title p{color:var(--txt2);font-size:1rem;max-width:500px;margin:8px auto 0}
+        /* features */
+        .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+        .feat-card{background:var(--card);padding:28px 20px;border-radius:var(--radius);border:1px solid var(--border);text-align:center;transition:.3s}
+        .feat-card:hover{transform:translateY(-6px);border-color:var(--a1);background:var(--bg2)}
+        .feat-card i{font-size:2.2rem;margin-bottom:12px;color:var(--a3)}
+        .feat-card h3{font-size:1.1rem;margin-bottom:4px}
+        .feat-card p{color:var(--txt2);font-size:.9rem}
+        /* presets */
+        .presets{background:var(--bg2)}
+        .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:32px}
+        .tabs button{background:var(--card);border:1px solid var(--border);color:var(--txt2);padding:8px 22px;border-radius:50px;font-weight:600;font-size:.85rem;cursor:pointer;transition:.3s}
+        .tabs button.active,.tabs button:hover{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 20px rgba(124,92,252,0.2)}
+        .preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+        .preset-item{background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid var(--border);transition:.3s}
+        .preset-item:hover{transform:translateY(-4px);border-color:var(--a1);background:var(--bg2)}
+        .preset-item .thumb{height:100px;background:linear-gradient(145deg,var(--bg),var(--card));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;margin-bottom:12px;border:1px solid var(--border)}
+        .preset-item .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+        .preset-item .tags span{background:rgba(124,92,252,0.1);color:var(--a3);font-size:.65rem;font-weight:600;padding:0 12px;border-radius:50px;border:1px solid rgba(124,92,252,0.1)}
+        .preset-item h4{font-size:1rem;margin-bottom:2px}
+        .preset-item .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem}
+        .preset-item .meta .price{font-weight:700;color:var(--txt)}
+        .preset-item .meta .price span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .preset-item .dl{background:var(--grad);border:0;color:#fff;padding:4px 16px;border-radius:50px;font-weight:600;font-size:.75rem;cursor:pointer;transition:.2s}
+        .preset-item .dl:hover{transform:scale(1.05)}
+        /* testimonials */
+        .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+        .test-card{background:var(--card);padding:24px 20px;border-radius:var(--radius);border:1px solid var(--border);transition:.3s}
+        .test-card:hover{border-color:var(--a1);transform:translateY(-4px)}
+        .test-card .stars{color:#fbbf24;margin-bottom:10px;font-size:.9rem}
+        .test-card blockquote{color:var(--txt2);font-style:italic;font-size:.9rem;margin-bottom:14px}
+        .test-card .author{display:flex;align-items:center;gap:10px}
+        .test-card .avatar{width:36px;height:36px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:.9rem}
+        .test-card .name{font-weight:600;font-size:.9rem}
+        .test-card .role{font-size:.7rem;color:var(--muted)}
+        /* cta */
+        .cta-box{background:var(--card);border-radius:var(--radius);padding:48px 32px;border:1px solid var(--border);text-align:center;max-width:700px;margin:0 auto;position:relative;overflow:hidden}
+        .cta-box h2{font-size:2rem;font-weight:700}
+        .cta-box p{color:var(--txt2);margin:12px auto 28px;max-width:450px}
+        /* footer */
+        footer{border-top:1px solid var(--border);padding:30px 0 20px;background:var(--bg)}
+        footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+        footer .copy{color:var(--muted);font-size:.85rem}
+        footer .socials{display:flex;gap:16px}
+        footer .socials a{color:var(--muted);font-size:1.2rem;transition:.3s}
+        footer .socials a:hover{color:var(--txt)}
+        /* responsive */
+        @media(max-width:1024px){.hero .container{grid-template-columns:1fr;text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero-buttons{justify-content:center}.hero-stats{justify-content:center}.mockup{max-width:380px}}
+        @media(max-width:768px){.hamburger{display:flex}nav{position:fixed;top:0;right:-100%;width:260px;height:100vh;background:var(--bg2);flex-direction:column;padding:80px 24px 24px;gap:20px;border-left:1px solid var(--border);transition:.3s}nav.open{right:0}.hero h1{font-size:2.2rem}.section-title h2{font-size:1.8rem}.cta-box{padding:32px 20px}.cta-box h2{font-size:1.6rem}.mockup{grid-template-columns:1fr 1fr;gap:10px}}
+        @media(max-width:480px){.hero h1{font-size:1.8rem}.hero-stats{gap:20px;flex-wrap:wrap}.preset-grid{grid-template-columns:1fr}.feat-grid{grid-template-columns:1fr}.test-grid{grid-template-columns:1fr}.mockup{grid-template-columns:1fr 1fr}}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container flex">
+            <a href="#" class="logo"><i class="fas fa-bolt"></i><span>PulseEdit</span></a>
+            <nav id="nav">
+                <a href="#features">Features</a>
+                <a href="#presets">Presets</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#cta" class="nav-cta">Get Started</a>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="container">
+            <div>
+                <h1>Pro Presets &amp; <br><span class="hl">Templates</span> for Editors</h1>
+                <p>Cinematic <strong>shake</strong>, <strong>color correction</strong>, and <strong>animation</strong> for Alight Motion &amp; CapCut. Download premium effects instantly.</p>
+                <div class="hero-buttons" style="display:flex;flex-wrap:wrap;gap:12px">
+                    <a href="#presets" class="btn btn-primary"><i class="fas fa-download"></i> Browse</a>
+                    <a href="#features" class="btn btn-secondary"><i class="fas fa-play-circle"></i> Demo</a>
+                </div>
+                <div class="hero-stats">
+                    <div><h3>120+</h3><p>Presets</p></div>
+                    <div><h3>4.9★</h3><p>Avg. Rating</p></div>
+                    <div><h3>8K+</h3><p>Creators</p></div>
+                </div>
+            </div>
+            <div class="mockup">
+                <div class="mockup-card accent"><div class="icon">🎬</div><div class="label">Shake FX</div><div class="desc">Dynamic shake</div><div class="badge">Trending</div><div class="bar"><span class="f"></span><span class="s"></span><span></span><span></span></div></div>
+                <div class="mockup-card"><div class="icon">🎨</div><div class="label">Color CC</div><div class="desc">Pro grading</div><div class="badge">New</div><div class="bar"><span class="s"></span><span class="t"></span><span class="f"></span><span></span></div></div>
+                <div class="mockup-card"><div class="icon">✨</div><div class="label">Animation</div><div class="desc">Smooth keyframes</div><div class="badge">Popular</div><div class="bar"><span class="t"></span><span class="f"></span><span class="s"></span><span></span></div></div>
+                <div class="mockup-card accent"><div class="icon">📱</div><div class="label">CapCut</div><div class="desc">Ready templates</div><div class="badge">Pro</div><div class="bar"><span class="f"></span><span class="t"></span><span class="s"></span><span class="f"></span></div></div>
+            </div>
+        </div>
     </section>
 
-
-    <section class="input-area">
-
-      <div class="quick">
-
-        <button onclick="promptUser('Help me with my studies')">
-          Study help
-        </button>
-
-        <button onclick="promptUser('Explain this simply')">
-          Explain
-        </button>
-
-        <button onclick="promptUser('Give me some useful ideas')">
-          Ideas
-        </button>
-
-        <button onclick="promptUser('Write a professional message for me')">
-          Writing
-        </button>
-
-      </div>
-
-      <div class="input-box">
-
-        <textarea
-          id="input"
-          rows="1"
-          placeholder="Message Samiul.ai..."
-        ></textarea>
-
-        <button
-          class="send"
-          id="send"
-          onclick="sendMessage()"
-        >
-          ➤
-        </button>
-
-      </div>
-
-      <div class="footer">
-        Samiul.ai · Personal AI Assistant
-      </div>
-
+    <section id="features">
+        <div class="container">
+            <div class="section-title"><h2>Why <span>PulseEdit</span></h2><p>Everything you need to level up your edits.</p></div>
+            <div class="feat-grid">
+                <div class="feat-card"><i class="fas fa-wave-square"></i><h3>Shake &amp; Glitch</h3><p>High-energy transitions and warp effects.</p></div>
+                <div class="feat-card"><i class="fas fa-palette"></i><h3>Color Correction</h3><p>Cinematic LUTs and CC presets.</p></div>
+                <div class="feat-card"><i class="fas fa-arrows-spin"></i><h3>Smooth Animation</h3><p>Keyframe-based text &amp; shape animations.</p></div>
+                <div class="feat-card"><i class="fas fa-mobile-screen"></i><h3>CapCut &amp; AM</h3><p>Optimized for Alight Motion &amp; CapCut.</p></div>
+            </div>
+        </div>
     </section>
 
-  </main>
-
-</div>
-
-
-<!-- SETTINGS -->
-
-<div class="overlay" id="overlay">
-
-  <div class="settings">
-
-    <h2>⚙ Samiul.ai Settings</h2>
-
-    <label>Gemini API Key</label>
-
-    <input
-      type="password"
-      id="apiKey"
-      placeholder="Paste your Gemini API key"
-    >
-
-    <label>Assistant instructions</label>
-
-    <textarea id="systemPrompt">You are Samiul.ai, Samiul Alam's personal AI assistant. Be friendly, helpful, intelligent and concise. Give clear and useful answers.</textarea>
-
-    <div class="settings-buttons">
-
-      <button onclick="closeSettings()">
-        Cancel
-      </button>
-
-      <button class="save" onclick="saveSettings()">
-        Save
-      </button>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-<script>
-
-/* ================================
-   SAMIUL.AI CONFIG
-================================ */
-
-const MODEL = "gemini-2.5-flash";
-
-const API_URL =
-"https://generativelanguage.googleapis.com/v1beta/models/"
-+ MODEL +
-":generateContent";
-
-
-let apiKey =
-localStorage.getItem("samiul_gemini_key") || "";
-
-let systemPrompt =
-localStorage.getItem("samiul_prompt") ||
-"You are Samiul.ai, Samiul Alam's personal AI assistant. Be friendly, helpful, intelligent and concise. Give clear and useful answers.";
-
-let history = [];
-
-const chat =
-document.getElementById("chat");
-
-const input =
-document.getElementById("input");
-
-const send =
-document.getElementById("send");
-
-
-/* LOAD SETTINGS */
-
-document.getElementById("apiKey").value = apiKey;
-
-document.getElementById("systemPrompt").value =
-systemPrompt;
-
-
-/* ENTER TO SEND */
-
-input.addEventListener("keydown",function(e){
-
-  if(e.key === "Enter" && !e.shiftKey){
-
-    e.preventDefault();
-
-    sendMessage();
-
-  }
-
-});
-
-
-/* AUTO RESIZE */
-
-input.addEventListener("input",function(){
-
-  this.style.height = "auto";
-
-  this.style.height =
-    Math.min(this.scrollHeight,130) + "px";
-
-});
-
-
-/* SETTINGS */
-
-function openSettings(){
-
-  document
-    .getElementById("overlay")
-    .classList.add("show");
-
-}
-
-function closeSettings(){
-
-  document
-    .getElementById("overlay")
-    .classList.remove("show");
-
-}
-
-function saveSettings(){
-
-  apiKey =
-    document.getElementById("apiKey")
-    .value
-    .trim();
-
-  systemPrompt =
-    document.getElementById("systemPrompt")
-    .value
-    .trim();
-
-  localStorage.setItem(
-    "samiul_gemini_key",
-    apiKey
-  );
-
-  localStorage.setItem(
-    "samiul_prompt",
-    systemPrompt
-  );
-
-  closeSettings();
-
-}
-
-
-/* ADD MESSAGE */
-
-function addMessage(text,type){
-
-  const row =
-    document.createElement("div");
-
-  row.className =
-    "message " + type;
-
-
-  const avatar =
-    document.createElement("div");
-
-  avatar.className =
-    "msg-avatar";
-
-  avatar.textContent =
-    type === "user" ? "●" : "✦";
-
-
-  const bubble =
-    document.createElement("div");
-
-  bubble.className = "bubble";
-
-  bubble.textContent = text;
-
-
-  row.appendChild(avatar);
-
-  row.appendChild(bubble);
-
-  chat.appendChild(row);
-
-  chat.scrollTop =
-    chat.scrollHeight;
-
-}
-
-
-/* TYPING */
-
-function showTyping(){
-
-  const row =
-    document.createElement("div");
-
-  row.className =
-    "message";
-
-  row.id = "typing";
-
-
-  const avatar =
-    document.createElement("div");
-
-  avatar.className =
-    "msg-avatar";
-
-  avatar.textContent = "✦";
-
-
-  const bubble =
-    document.createElement("div");
-
-  bubble.className = "bubble";
-
-
-  bubble.innerHTML =
-    '<div class="typing">' +
-    '<i></i><i></i><i></i>' +
-    '</div>';
-
-
-  row.appendChild(avatar);
-
-  row.appendChild(bubble);
-
-  chat.appendChild(row);
-
-  chat.scrollTop =
-    chat.scrollHeight;
-
-}
-
-
-function hideTyping(){
-
-  const typing =
-    document.getElementById("typing");
-
-  if(typing) typing.remove();
-
-}
-
-
-/* SEND MESSAGE */
-
-async function sendMessage(){
-
-  const text =
-    input.value.trim();
-
-  if(!text || send.disabled) return;
-
-
-  if(!apiKey){
-
-    openSettings();
-
-    return;
-
-  }
-
-
-  document
-    .getElementById("welcome")
-    ?.remove();
-
-
-  addMessage(text,"user");
-
-
-  history.push({
-
-    role:"user",
-
-    parts:[
-      {
-        text:text
-      }
-    ]
-
-  });
-
-
-  input.value = "";
-
-  input.style.height = "auto";
-
-  send.disabled = true;
-
-  showTyping();
-
-
-  try{
-
-    const response =
-      await fetch(
-        API_URL + "?key=" +
-        encodeURIComponent(apiKey),
-        {
-          method:"POST",
-
-          headers:{
-            "Content-Type":
-              "application/json"
-          },
-
-          body:JSON.stringify({
-
-            system_instruction:{
-              parts:[
-                {
-                  text:systemPrompt
-                }
-              ]
-            },
-
-            contents:history,
-
-            generationConfig:{
-              temperature:.7,
-              maxOutputTokens:1500
-            }
-
-          })
-
+    <section class="presets" id="presets">
+        <div class="container">
+            <div class="section-title"><h2>Trending <span>Presets</span></h2><p>Handpicked templates for every style.</p></div>
+            <div class="tabs" id="tabs">
+                <button class="active" data-filter="all">All</button>
+                <button data-filter="shake">Shake</button>
+                <button data-filter="cc">Color CC</button>
+                <button data-filter="animation">Animation</button>
+                <button data-filter="capcut">CapCut</button>
+            </div>
+            <div class="preset-grid" id="presetGrid"></div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-title"><h2>Loved by <span>Creators</span></h2><p>Real feedback from editors using PulseEdit.</p></div>
+            <div class="test-grid">
+                <div class="test-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><blockquote>“The shake presets are insane. My transitions went from basic to blockbuster.”</blockquote><div class="author"><div class="avatar">JD</div><div><div class="name">Jake D.</div><div class="role">Video Editor</div></div></div></div>
+                <div class="test-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><blockquote>“Color correction presets saved me hours. Cinematic with one click.”</blockquote><div class="author"><div class="avatar">MR</div><div><div class="name">Maya R.</div><div class="role">Content Creator</div></div></div></div>
+                <div class="test-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><blockquote>“Animation presets are smooth and easy to customize. My go‑to.”</blockquote><div class="author"><div class="avatar">AL</div><div><div class="name">Alex L.</div><div class="role">Motion Designer</div></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta">
+        <div class="container"><div class="cta-box"><h2>Ready to <span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Level Up</span>?</h2><p>Get instant access to 120+ premium presets for Alight Motion and CapCut.</p><a href="#presets" class="btn btn-primary"><i class="fas fa-rocket"></i> Explore All Presets</a></div></div>
+    </section>
+
+    <footer><div class="container"><div class="copy">&copy; 2026 <strong>PulseEdit</strong> — crafted for creators.</div><div class="socials"><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-discord"></i></a></div></div></footer>
+
+    <script>
+        // Hamburger
+        const hamburger=document.getElementById('hamburger'),nav=document.getElementById('nav');
+        hamburger.addEventListener('click',()=>{hamburger.classList.toggle('open');nav.classList.toggle('open')});
+        document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{hamburger.classList.remove('open');nav.classList.remove('open')}));
+
+        // Preset data
+        const presets=[
+            {id:1,title:'Cinematic Shake Pack',category:'shake',tags:['Shake','Action'],price:'$9.99',icon:'📹'},
+            {id:2,title:'VHS Glitch CC',category:'cc',tags:['CC','VHS'],price:'$7.99',icon:'🎞️'},
+            {id:3,title:'Smooth Text Animation',category:'animation',tags:['Animation','Text'],price:'$6.99',icon:'✍️'},
+            {id:4,title:'CapCut Transition Kit',category:'capcut',tags:['CapCut','Transitions'],price:'$8.99',icon:'📱'},
+            {id:5,title:'Heavy Bass Shake',category:'shake',tags:['Shake','Bass'],price:'$5.99',icon:'🔊'},
+            {id:6,title:'Pro Color LUTs',category:'cc',tags:['CC','LUT'],price:'$11.99',icon:'🎨'},
+            {id:7,title:'Logo Animation Pro',category:'animation',tags:['Animation','Logo'],price:'$9.49',icon:'🏷️'},
+            {id:8,title:'CapCut Text Presets',category:'capcut',tags:['CapCut','Text'],price:'$6.49',icon:'📝'},
+        ];
+        const grid=document.getElementById('presetGrid');
+        function render(filter='all'){
+            const data=filter==='all'?presets:presets.filter(p=>p.category===filter);
+            grid.innerHTML=data.map(p=>`
+                <div class="preset-item">
+                    <div class="thumb">${p.icon}</div>
+                    <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+                    <h4>${p.title}</h4>
+                    <div class="meta"><span class="price"><span>${p.price}</span></span><button class="dl" onclick="alert('⬇ Downloading ${p.title}')"><i class="fas fa-cloud-download-alt"></i> Get</button></div>
+                </div>
+            `).join('');
         }
-      );
-
-
-    const data =
-      await response.json();
-
-
-    hideTyping();
-
-
-    if(!response.ok){
-
-      throw new Error(
-        data?.error?.message ||
-        "Gemini API error"
-      );
-
-    }
-
-
-    const reply =
-      data
-      ?.candidates?.[0]
-      ?.content?.parts
-      ?.map(x => x.text || "")
-      .join("") ||
-      "I couldn't generate a response.";
-
-
-    addMessage(
-      reply,
-      "assistant"
-    );
-
-
-    history.push({
-
-      role:"model",
-
-      parts:[
-        {
-          text:reply
-        }
-      ]
-
-    });
-
-
-  }catch(error){
-
-    hideTyping();
-
-    addMessage(
-      "⚠️ " + error.message,
-      "assistant"
-    );
-
-  }
-
-
-  send.disabled = false;
-
-  input.focus();
-
-}
-
-
-/* QUICK PROMPTS */
-
-function promptUser(text){
-
-  input.value = text;
-
-  input.focus();
-
-}
-
-
-/* NEW CHAT */
-
-function newChat(){
-
-  chat.innerHTML = `
-
-    <div class="welcome" id="welcome">
-
-      <div class="welcome-icon">
-        ✦
-      </div>
-
-      <h1>
-        Hello, I'm Samiul.ai
-      </h1>
-
-      <p>
-        Your personal AI assistant. Ask me anything.
-      </p>
-
-    </div>
-
-  `;
-
-  history = [];
-
-  input.value = "";
-
-}
-
-
-/* CLOSE MODAL OUTSIDE */
-
-document
-  .getElementById("overlay")
-  .addEventListener("click",function(e){
-
-    if(e.target === this){
-
-      closeSettings();
-
-    }
-
-  });
-
-</script>
-
+        render('all');
+        document.querySelectorAll('.tabs button').forEach(btn=>{
+            btn.addEventListener('click',()=>{
+                document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+                btn.classList.add('active');
+                render(btn.dataset.filter);
+            });
+        });
+    </script>
 </body>
 </html>
